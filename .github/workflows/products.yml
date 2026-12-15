@@ -1,9 +1,6 @@
 name: Deploy shared Wildfire product page
 on:
-  push:
-    branches: [main, master]
-    paths:
-      - "site/**"
+  workflow_dispatch:
       - "docs/.nojekyll"
       - "crates/website/**"
       - ".github/workflows/pages.yml"
