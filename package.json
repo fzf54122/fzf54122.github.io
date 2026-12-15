@@ -1,0 +1,15 @@
+{
+  "name": "wildfire-labs-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --base /",
+    "build": "vite build",
+    "build:standalone": "vite build --base=./",
+    "preview": "vite preview --host 127.0.0.1 --base /"
+  },
+  "devDependencies": {
+    "vite": "8.4.3"
+  }
+}
