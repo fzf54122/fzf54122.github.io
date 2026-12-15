@@ -234,7 +234,7 @@
     "group": "BACKEND"
   },
   {
-    "slug": "fast-generic-api",
+    "slug": "fast_generic_api",
     "repo": "fast_generic_api",
     "name": "Fast Generic API",
     "symbol": "07",
