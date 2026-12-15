@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1 --base /",
-    "build": "vite build",
+    "build": "vite build --base=./ && node scripts/finalize.mjs",
     "build:standalone": "vite build --base=./",
     "preview": "vite preview --host 127.0.0.1 --base /"
   },
