@@ -22,6 +22,8 @@ const identity = (html, title, description, canonical = 'https://fzf54122.github
   .replace(/<link\b[^>]*rel="(?:icon|shortcut icon|apple-touch-icon|manifest|alternate)"[^>]*>/g, '')
   .replace('</head>', '<link rel="icon" href="/owner.svg" type="image/svg+xml"></head>');
 const mark = (item, size = 22) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" aria-hidden="true"><text x="12" y="18" text-anchor="middle" fill="currentColor" font-family="sans-serif" font-size="20">${escape(item.name[0])}</text></svg>`;
+// An original fox head: upright ears, a tapered muzzle, and open eyes at favicon scale.
+const mascot = (size = 52, favicon = false) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="${size}" height="${size}" fill="${favicon ? '#fafafc' : 'currentColor'}" aria-hidden="true">${favicon ? '<path d="M0 0H32V32H0Z" fill="#09090b"/>' : ''}<path fill-rule="evenodd" d="M3 2 12 8H20L29 2 28 18 23 24 16 30 9 24 4 18Z M8 14H12V16L11 17H9L8 16Z M20 14H24V16L23 17H21L20 16Z M14 22H18L16 24Z"/></svg>`;
 await rm(dist, {recursive:true, force:true});
 await mkdir(dist, {recursive:true});
 await cp(path.join(refs, 'stencil'), dist, {recursive:true});
@@ -61,7 +63,7 @@ home = identity(home, 'fzf — Open-source software', 'Nine independent open-sou
   .replace(/<meta\b[^>]*name="twitter:site"[^>]*>/g, '')
   .replace(/href="https:\/\/stencil\.so\/rss\.xml"/g, '#')
   .replace(/<a\b[^>]*href="#"[^>]*>\s*<\/a>/g, '')
-  .replace(/<svg\b[^>]*class="st-mark[\s\S]*?<\/svg>/, mark({name:'fzf'}, 52));
+  .replace(/<svg\b[^>]*class="st-mark[\s\S]*?<\/svg>/, mascot());
 await writeFile(path.join(dist, 'index.html'), home);
 await finalizeHomepage(dist);
 
@@ -72,7 +74,7 @@ const end = captured.indexOf('var _t=');
 if (start < 0 || end < start) throw new Error('Captured poster fallback painter not found.');
 const runtime = await readFile(path.join(root, 'scripts/site-runtime.js'), 'utf8');
 await writeFile(path.join(dist, 'site-runtime.js'), captured.slice(start, end) + '\n' + runtime.slice(0, runtime.indexOf('const data =')).replace("document.querySelector('#product-data') ? '/omp/assets/poster-DKlr3gMi.js' : '/_build/assets/poster-BR_uqdPb.js'", "'/_build/assets/poster-BR_uqdPb.js'"));
-await writeFile(path.join(dist, 'owner.svg'), '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#09090b"/><text x="16" y="23" text-anchor="middle" font-family="monospace" font-size="24" fill="#e6e6ee">f</text></svg>');
+await writeFile(path.join(dist, 'owner.svg'), mascot(32, true));
 // Keep only resources used by our static DOM and isolated poster controller.
 for (const file of await readdir(dist)) {
   if (!['index.html', '_build', 'site-runtime.js', 'owner.svg'].includes(file)) await rm(path.join(dist, file), {recursive:true, force:true});
