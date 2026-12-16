@@ -30,7 +30,7 @@ const stencil = await readFile(path.join(refs, 'stencil/index.html'), 'utf8');
 // Repeat only the recovered product-star node; retain the captured footer and layout.
 const stars = [...stencil.matchAll(/<a\b[^>]*class="landing-star[^>]*>[\s\S]*?<\/a>/g)];
 if (stars.length !== 2) throw new Error('Expected the two captured Stencil product stars.');
-const positions = [[20,32],[49,58],[78,20],[20,61],[44,15],[76,45],[30,77],[50,40],[76,76]];
+const positions = [[23,37],[51,61],[78,20],[20,61],[44,15],[76,45],[30,77],[50,40],[76,76]];
 const homeStars = products.map((item, index) => stars[index % 2][0]
   .replace(/data-hk="[^"]*"/g, '')
   .replace(/href="[^"]*"/, `href="https://fzf54122.github.io/${escape(item.repo)}/"`)
