@@ -1,22 +1,40 @@
-# fzf 独立开源作品集
+# fzf Open-source Portfolio
 
-这是 `fzf54122` 的静态开源作品集。首页保留捕获的 Stencil 页面版式与视觉风格，默认中文，可切换英文。九个产品入口直接跳转到各自独立部署的 GitHub Pages：`https://fzf54122.github.io/<仓库名>/`。根站点不生成或托管产品页面。
+A static portfolio for `fzf54122`. Its English-default homepage adapts the layout and visual style of a captured Stencil page; it is not a 1:1 recreation. The nine homepage product links appear as stars by default and reveal their labels on hover or keyboard focus. The homepage has a Chinese/English switch and links to nine independently deployed GitHub Pages product sites. The product pages are inspired by omp's presentation, but are separately maintained and published by their respective product repositories; the root site does not generate or host them.
 
-## 本地运行
+## Product sites
+
+Each homepage link uses the canonical repository slug from `src/products.json`:
+
+- [Proof](https://fzf54122.github.io/proof-runner/)
+- [Tandem](https://fzf54122.github.io/tandem-sync/)
+- [Siskin](https://fzf54122.github.io/siskin/)
+- [Pulse](https://fzf54122.github.io/pulse-monitor/)
+- [Folio](https://fzf54122.github.io/folio-launcher/)
+- [Keel](https://fzf54122.github.io/keel/)
+- [Facet](https://fzf54122.github.io/facet-api/)
+- [Lilt](https://fzf54122.github.io/lilt-cli/)
+- [Echo](https://fzf54122.github.io/echo-tcp/)
+
+The root homepage is published at <https://fzf54122.github.io/>. Its language toggle switches the homepage labels and metadata between English (default) and Chinese; it does not translate the product pages from the root site.
+
+## Local build and preview
+
+Install dependencies and start the local preview:
 
 ```bash
 npm ci
 npm run dev
 ```
 
-构建静态站点到 `dist/`：
+`npm run dev` builds the site and serves the generated `dist/` directory on `127.0.0.1` using Vite preview. To generate the static site without starting the preview:
 
 ```bash
 npm run build
 ```
 
-首页项目入口维护在 `src/products.json`。`scripts/finalize.mjs` 生成根站首页；模板、字体和海报渲染资源保存在 `reference-recreation/stencil/`。
+The homepage catalogue is maintained in `src/products.json`; its Stencil-derived template and rendering assets are under `reference-recreation/stencil/`. The homepage generator uses an original fox mark rather than the reference site's brand assets. Product-page export tooling (`npm run export:products`) is a separate maintainer utility that writes into neighboring `product-sites/` clones; it does not publish those sites.
 
-`.github/workflows/pages.yml` 在 `main` 分支推送或手动触发后构建并发布 `dist/` 到 `https://fzf54122.github.io/`。各产品仓库独立持有页面源文件、资源与发布工作流；根站发布不会更新产品站点。
+## Deployment
 
-`npm run export:products` 用于维护者将独立产品页面源文件导出到相邻的 `product-sites/` 克隆目录；它不会部署站点。独立页面导出器使用 `src/product-locales.json` 与 `reference-recreation/omp/`。
+`.github/workflows/pages.yml` builds and deploys the root `dist/` site to GitHub Pages when a commit is pushed to `main`, or when the workflow is manually dispatched. This root workflow does not deploy or update any of the nine product sites, which have their own repository sources and deployment workflows.

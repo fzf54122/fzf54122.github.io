@@ -32,16 +32,48 @@ const stencil = await readFile(path.join(refs, 'stencil/index.html'), 'utf8');
 // Repeat only the recovered product-star node; retain the captured footer and layout.
 const stars = [...stencil.matchAll(/<a\b[^>]*class="landing-star[^>]*>[\s\S]*?<\/a>/g)];
 if (stars.length !== 2) throw new Error('Expected the two captured Stencil product stars.');
-const positions = [[23,37],[51,61],[78,20],[20,61],[44,15],[76,45],[30,77],[50,40],[76,76]];
+const positions = [[18,24],[48,40],[72,25],[22,57],[48,16],[78,55],[31,75],[58,74],[68,41]];
 const homeStars = products.map((item, index) => stars[index % 2][0]
   .replace(/data-hk="[^"]*"/g, '')
-  .replace(/href="[^"]*"/, `href="https://fzf54122.github.io/${escape(item.repo)}/"`)
+  .replace(/href="[^"]*"/, `href="https://fzf54122.github.io/${escape(item.repo)}/" aria-label="${escape(item.name)}"`)
   .replace(' rel="external"', '')
   .replace(/<span class="landing-star-logo">[\s\S]*?<\/span>/, `<span class="landing-star-logo">${mark(item, 21)}</span>`)
   .replace(/<span class="landing-star-label">[\s\S]*?<\/span>/, `<span class="landing-star-label">${escape(item.name)} ↗</span>`)
-  .replace(/style="[^"]*"/, `style="--star-chars:${item.name.length + 2};--star-x:${positions[index][0]}%;--star-y:${positions[index][1]}%"`)).join('');
+  .replace(/style="[^"]*"/, `style="--star-chars:${item.name.length + 2};--star-x:${positions[index][0]}%;--star-y:${positions[index][1]}%"`))
+  .join('');
 let home = stencil.slice(0, stars[0].index) + homeStars + stencil.slice(stars[1].index + stars[1][0].length);
-  home = home.replace(/<script type="module" async src="\/_build\/assets\/client-CR4WL0R-\.js"><\/script>/, '<link rel="modulepreload" href="/_build/assets/client-CR4WL0R-.js">')
+home = home.replace('class="landing-stage landing-intro"', 'class="landing-stage"')
+  .replace('</head>', `<style>
+.landing-star { color: #7ce8d1; }
+.landing-star-icon { filter: drop-shadow(0 1px 3px #09090b) drop-shadow(0 0 2px #09090b); }
+.landing-star:focus-visible { color: #fff; background: rgb(9 9 11 / 85%); z-index: 2; }
+.landing-star:hover { color: #fff; z-index: 2; }
+@media (max-width: 640px) {
+  .landing-foot { bottom: 11% !important; flex-direction: row !important; gap: 20px !important; left: 50% !important; transform: translateX(-50%) !important; }
+  .landing-lockup { font-size: 30px !important; }
+  .landing-actions { flex-shrink: 0; }
+  #home-language { white-space: nowrap; }
+  .landing-star-label { position: absolute; left: 43px; padding: 8px; background: #09090b; }
+  .landing-star:nth-of-type(3n) .landing-star-label { left: auto; right: 43px; }
+  .landing-star:nth-of-type(1) { --star-x: 17% !important; --star-y: 17% !important; }
+  .landing-star:nth-of-type(2) { --star-x: 48% !important; --star-y: 28% !important; }
+  .landing-star:nth-of-type(3) { --star-x: 74% !important; --star-y: 19% !important; }
+  .landing-star:nth-of-type(4) { --star-x: 21% !important; --star-y: 40% !important; }
+  .landing-star:nth-of-type(5) { --star-x: 52% !important; --star-y: 49% !important; }
+  .landing-star:nth-of-type(6) { --star-x: 81% !important; --star-y: 37% !important; }
+  .landing-star:nth-of-type(7) { --star-x: 17% !important; --star-y: 65% !important; }
+  .landing-star:nth-of-type(8) { --star-x: 48% !important; --star-y: 70% !important; }
+  .landing-star:nth-of-type(9) { --star-x: 80% !important; --star-y: 61% !important; }
+}
+@media (hover: none) {
+  .landing-star-glyph { opacity: 1 !important; }
+  .landing-star-logo { opacity: 0 !important; }
+  .landing-star-label { clip-path: inset(0 100% 0 0) !important; }
+  .landing-star:focus .landing-star-glyph { opacity: 0 !important; }
+  .landing-star:focus .landing-star-logo { opacity: 1 !important; }
+  .landing-star:focus .landing-star-label { clip-path: inset(0) !important; }
+}
+</style></head>`)
   .replace('</body>', runtimeTag + '</body>');
 home = home.replace(/<script\b(?![^>]*site-runtime\.js)[^>]*>[\s\S]*?<\/script>/g, '')
   .replace(/<link\b[^>]*rel="modulepreload"[^>]*>/g, '');

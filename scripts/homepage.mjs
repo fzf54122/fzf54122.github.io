@@ -12,6 +12,17 @@ export async function finalizeHomepage(dist) {
     .replace(/>个人主页<\/a>/g, '>Profile</a>')
     .replace('<div class="landing-actions">', '<div class="landing-actions"><a class="landing-blog-link" id="home-language" href="?lang=zh" aria-label="Switch to Chinese">中文 <span aria-hidden="true">→</span></a>');
   const runtime = `
+// Touch has no hover: reveal the destination on the first tap, follow on the second.
+for (const node of document.querySelectorAll('.landing-star')) {
+  let alreadyFocused = false;
+  node.addEventListener('pointerdown', () => { alreadyFocused = document.activeElement === node; });
+  node.addEventListener('click', event => {
+    if (matchMedia('(hover: none)').matches && event.detail > 0 && !alreadyFocused) {
+      event.preventDefault();
+      node.focus();
+    }
+  });
+}
 const languageLink = document.querySelector('#home-language');
 const profileLinks = [...document.querySelectorAll('a')].filter(link => link.textContent === 'Profile');
 const title = document.querySelector('title');
