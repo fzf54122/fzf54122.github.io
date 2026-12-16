@@ -10,6 +10,9 @@ export async function finalizeHomepage(dist) {
     .replace(/content="Nine independent open-source software projects by fzf\."/g, 'content="fzf 的九个独立开源项目。"')
     .replace('</head>', `<style>
 .home-intro{position:absolute;z-index:2;left:clamp(28px,7vw,112px);top:clamp(36px,10vh,118px);max-width:min(720px,78vw);pointer-events:none;color:#fafafc}
+.landing-star[href*="proof-runner"]{--star-x:17%!important;--star-y:64%!important}
+.landing-star[href*="folio-launcher"]{--star-x:66%!important;--star-y:15%!important}
+.landing-star[href*="lilt-cli"]{--star-x:60%!important;--star-y:45%!important}
 .home-kicker{margin:0 0 18px;color:#52d8c1;font:11px/1.4 var(--st-font-mono);letter-spacing:.14em;text-transform:uppercase}
 .home-intro h2{margin:0;font:600 clamp(36px,5vw,64px)/.98 Instrument Sans,sans-serif;letter-spacing:-.045em}
 .home-intro p{max-width:520px;margin:20px 0 0;color:#d0d0db;font:400 clamp(15px,1.45vw,18px)/1.65 Instrument Sans,sans-serif;letter-spacing:.005em}
