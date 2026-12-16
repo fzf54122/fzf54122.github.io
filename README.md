@@ -1,11 +1,6 @@
-# @Time    : 2026/12/15 15:18
-# @Author  : fzf
-# @FileName: README.md
-# @Software: 野火实验室官网
+# fzf 独立开源作品集
 
-# 野火实验室
-
-野火起于微末；每一团小小的火种，都能照亮一点真实的问题。这个 Vite 静态站点展示 `fzf54122` 可公开访问的九个开源项目：产品总览与星火动效、直达并可分享的独立产品页面、项目代码与安装/发行版入口。
+这是 `fzf54122` 的静态开源作品集。首页保留捕获的 Stencil 页面版式与视觉风格，默认中文，可切换英文。九个产品入口直接跳转到各自独立部署的 GitHub Pages：`https://fzf54122.github.io/<仓库名>/`。根站点不生成或托管产品页面。
 
 ## 本地运行
 
@@ -14,10 +9,14 @@ npm ci
 npm run dev
 ```
 
-生产产物：`npm run build`（生成 `dist/`）。本项目独立锁定 Vite 8.4.3；产品文案与真实仓库 URL 集中维护在 `src/products.json`。
+构建静态站点到 `dist/`：
 
-## 产品页面与发布
+```bash
+npm run build
+```
 
-各项目入口位于 `src/products.json`，各入口均支持独立访问、社交分享元数据、返回作品集、相邻项目推荐及 GitHub/Release 下载链接。通过 GitHub Actions 将根目录网页发布到 `fzf54122.github.io`；当前 GitHub Pages 根站点仓库不存在，因此在确切核实账户与仓库权限后才能首次发布主页。
+首页项目入口维护在 `src/products.json`。`scripts/finalize.mjs` 生成根站首页；模板、字体和海报渲染资源保存在 `reference-recreation/stencil/`。
 
-产品型 GitHub Pages 将继续沿用现有 `fzf54122.github.io/<repo>/` 地址：在各仓库仅修改公开官网文件、`.nojekyll` 和 Pages 工作流，保留原有产品源码、贡献文档、其他自动化与用户未提交变更。官网根主页仅当具有写权限的账号实际提交且观察到仓库文件完成合并后才能发布。
+`.github/workflows/pages.yml` 在 `main` 分支推送或手动触发后构建并发布 `dist/` 到 `https://fzf54122.github.io/`。各产品仓库独立持有页面源文件、资源与发布工作流；根站发布不会更新产品站点。
+
+`npm run export:products` 用于维护者将独立产品页面源文件导出到相邻的 `product-sites/` 克隆目录；它不会部署站点。独立页面导出器使用 `src/product-locales.json` 与 `reference-recreation/omp/`。

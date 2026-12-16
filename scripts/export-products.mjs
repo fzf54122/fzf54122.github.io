@@ -1,0 +1,33 @@
+import {mkdir,readFile,writeFile,cp} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const products = JSON.parse(await readFile(path.join(root,'src/products.json'),'utf8'));
+const translations = JSON.parse(await readFile(path.join(root,'src/product-locales.json'),'utf8'));
+const args=process.argv.slice(2);const value=flag=>args.includes(flag)?args[args.indexOf(flag)+1]:undefined;
+const selected=value('--product')||process.env.PRODUCT_REPO;
+const output=value('--output');
+const capture=await readFile(path.join(root,'reference-recreation/stencil/_build/assets/TernMark-CLi9Jsi6.js'),'utf8');
+const fallback=capture.slice(capture.indexOf('const mt='),capture.indexOf('var _t='));
+const renderer=await readFile(path.join(root,'scripts/site-runtime.js'),'utf8');
+const poster=renderer.slice(0,renderer.indexOf('const data =')).replace("document.querySelector('#product-data') ? '/omp/assets/poster-DKlr3gMi.js' : '/_build/assets/poster-BR_uqdPb.js'","'./assets/poster-DKlr3gMi.js'");
+const localization=await readFile(path.join(root,'scripts/product-locale-runtime.js'),'utf8');
+let count=0;
+for(const p of products){if(selected && ![p.repo,p.slug,p.sourceRepo].includes(selected))continue;
+ const dest=output?path.resolve(output):path.resolve(root,'../product-sites',p.sourceRepo||p.repo,'product-page');
+ await mkdir(dest,{recursive:true});
+ await cp(path.join(root,'scripts/product-build.mjs'),path.join(dest,'build.mjs'));
+ await cp(path.join(root,'reference-recreation/omp/index.html'),path.join(dest,'template.html'));
+ const t=translations[p.repo];if(!t)throw new Error('Missing translation '+p.repo);
+ await writeFile(path.join(dest,'product.json'),JSON.stringify({...p,...t,sourceRepo:undefined,locales:{zh:t.zh,en:t.en}},null,2)+'\n');
+ await writeFile(path.join(dest,'translations.json'),JSON.stringify({[p.repo]:t},null,2)+'\n');
+ await writeFile(path.join(dest,'runtime.js'),fallback+'\n'+poster+'\n'+localization);
+ await writeFile(path.join(dest,'owner.svg'),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><text x="5" y="26" font-family="monospace" font-size="30" fill="#a6f0cf">f</text></svg>');
+ await mkdir(path.join(dest,'assets'),{recursive:true});
+ for(const f of ['index-DNhpW71l.css','Geist.woff2','JetBrains-Mono.woff2','poster-DKlr3gMi.js','poster_bg-DAFj3nST.wasm'])await cp(path.join(root,'reference-recreation/omp/assets',f),path.join(dest,'assets',f));
+ let fonts=await readFile(path.join(root,'reference-recreation/omp/assets/fonts.css'),'utf8');fonts=fonts.replaceAll('/omp/assets/','./');await writeFile(path.join(dest,'assets/fonts.css'),fonts);
+ const ignore=path.resolve(dest,'../.gitignore');let text='';try{text=await readFile(ignore,'utf8')}catch(e){if(e.code!=='ENOENT')throw e}
+ if(!text.split('\n').includes('/product-page/dist/'))await writeFile(ignore,text+(text.endsWith('\n')||!text?'':'\n')+'/product-page/dist/\n');
+ console.log(`${p.repo}: ${dest}`);count++;
+}
+if(!count)throw new Error('No matching product '+selected);

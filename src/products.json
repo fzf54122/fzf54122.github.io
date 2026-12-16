@@ -1,353 +1,155 @@
 [
   {
-    "slug": "neo-runner",
-    "repo": "neo-runner",
-    "name": "Neo Runner",
-    "symbol": "01",
-    "english": "THE AGENT COMPLETION GATE",
-    "category": "Agent 工程",
-    "title": "把「做完了」变成一件有证据的事。",
-    "description": "让 AI 编码代理用真实的 fmt、test 和 lint 结果证明任务完成。循环写进仓库，证据交给机器判断：绿灯放行，红灯继续改。",
-    "chips": [
-      "AI 编码代理",
-      "验证门禁",
-      "YAML 循环"
-    ],
-    "highlight": "Agent 说「做完了」不算。neo-runner 绿灯，才算。",
-    "detail": "neo-runner 是给编码 Agent 的完工门禁。把一轮开发要经过的检查写成 .agents/loop.yaml；工具运行实际命令，将失败步骤和证据以 JSON 返回。Agent 只有拿到成功退出码和 ok: true，才能说任务已经完成。",
-    "capabilities": [
-      {
-        "title": "检查循环就是项目契约",
-        "detail": "在 .agents/loop.yaml 里定义 lint、测试、依赖和执行策略，版本化存进代码仓库，让人和 Agent 用同一套完成标准。"
-      },
-      {
-        "title": "真实运行，不靠一句话背书",
-        "detail": "DAG 调度实际执行 shell 等任务；检查出错会有结构化失败结果，让 Agent 根据证据修复再运行。"
-      },
-      {
-        "title": "失败也有下一步",
-        "detail": "JSON 报告带上失败任务、耗时、状态码和输出摘录。红灯指出需要修复的事实，而不是留下一条模糊的失败信息。"
-      }
-    ],
-    "install": "curl -fsSL https://raw.githubusercontent.com/fzf54122/neo-runner/main/scripts/install.sh | bash\nneo-runner init",
-    "downloadUrl": "https://github.com/fzf54122/neo-runner/releases/latest",
+    "name": "Proof",
+    "slug": "proof-runner",
+    "repo": "proof-runner",
+    "sourceRepo": "neo-runner",
+    "legacySlug": "neo-runner",
+    "legacyHash": "neo-runner",
+    "kind": "Agent completion gate",
+    "summary": "A check is evidence. A claim is not.",
+    "description": "A completion gate for coding agents: run a repository loop, return JSON evidence, and fail the check when required tasks do not pass.",
+    "color": "#a6f0cf",
+    "screen": "proof",
+    "command": "curl -fsSL https://raw.githubusercontent.com/fzf54122/neo-runner/main/scripts/install.sh | bash\nneo-runner --version",
+    "commandLabel": "Install the binary and Claude Code / Codex plugin",
+    "release": "https://github.com/fzf54122/neo-runner/releases/tag/v0.2.1",
     "docs": "https://github.com/fzf54122/neo-runner#readme",
-    "accent": "#eabb78",
-    "icon": "N",
-    "featured": true,
-    "status": "已发布",
-    "group": "ENGINEERING"
+    "features": ["YAML-defined task loops with dependency-aware execution", "JSON reports include failed tasks and evidence excerpts", "The install script sets up the neo-runner binary and plugin"]
   },
   {
-    "slug": "turbosync",
-    "repo": "turbo_sync",
-    "name": "TurboSync",
-    "symbol": "02",
-    "english": "FILES, IN FLIGHT",
-    "category": "文件协作",
-    "title": "文件，就该安安静静地同步。",
-    "description": "给开发目录、NAS 和 Homelab 的跨平台同步工具。本机 Agent 负责后台工作；桌面 GUI、终端 TUI 与 CLI 都可以管理同步。",
-    "chips": [
-      "Rust",
-      "跨平台同步",
-      "桌面 / TUI / CLI"
-    ],
-    "highlight": "从一个目录出发，安全、清楚地到达另一台机器。",
-    "detail": "TurboSync 把同步拆成后台 Agent 和灵活的用户入口。支持本地目录同步、远程 Agent 间 QUIC 传输、实时文件监听、运行日志与节点健康检查；每次同步的状态和结果都可查看。",
-    "capabilities": [
-      {
-        "title": "每一种桌面都能接上",
-        "detail": "提供 Tauri 桌面 GUI、终端 TUI 与 CLI。第一次运行会帮你准备本机 Agent，无需手工先弄懂后台组件。"
-      },
-      {
-        "title": "远端文件直接传输",
-        "detail": "Agent 之间以 QUIC 传输文件，配合节点连接健康检查，为开发目录、服务器与 NAS 之间的传输提供基础。"
-      },
-      {
-        "title": "变更到达，就开始工作",
-        "detail": "防抖文件监听触发扫描和同步。查看最近运行、变更与失败数量、传输体积，追踪每一步处理状态。"
-      }
-    ],
-    "install": "https://github.com/fzf54122/turbo_sync/releases/latest",
-    "downloadUrl": "https://github.com/fzf54122/turbo_sync/releases/latest",
+    "name": "Tandem",
+    "slug": "tandem-sync",
+    "repo": "tandem-sync",
+    "sourceRepo": "turbo_sync",
+    "legacySlug": "turbosync",
+    "legacyHash": "turbo_sync",
+    "kind": "File synchronization",
+    "summary": "Sync files across GUI, TUI, and CLI.",
+    "description": "A Rust file synchronization toolkit with graphical, terminal, and command-line interfaces plus turbosync-agent.",
+    "color": "#e9b977",
+    "screen": "tandem",
+    "release": "https://github.com/fzf54122/turbo_sync/releases/tag/v0.1.2",
     "docs": "https://github.com/fzf54122/turbo_sync#readme",
-    "accent": "#8ed5c1",
-    "icon": "↗",
-    "featured": true,
-    "status": "已发布",
-    "group": "FILES & SYNC"
+    "features": ["GUI, TUI, and CLI workflows", "tsync and turbosync-agent identifiers remain unchanged", "Packaging is configured for Windows, Linux, and macOS in Actions"]
   },
   {
+    "name": "Siskin",
     "slug": "siskin",
     "repo": "siskin",
-    "name": "Siskin",
-    "symbol": "03",
-    "english": "A QUIET LINUX TERMINAL",
-    "category": "开发体验",
-    "title": "一个更安静、更认真工作的 Linux 终端。",
-    "description": "为真实 PTY 与真实终端状态打造的 Linux 终端。完整支持终端应用、中文输入法、会话管理和多种图片协议。",
-    "chips": [
-      "Linux",
-      "GTK / GPUI",
-      "PTY / VT"
-    ],
-    "highlight": "熟悉的 shell，一直待在该在的地方。",
-    "detail": "Siskin 用真实伪终端和成熟的 VT 解析，保持 shell、vim、htop 和 tmux 等终端应用的原生行为。界面轻巧，支持中文输入、会话目录、文本复制、终端图片和更便捷的命令操作。",
-    "capabilities": [
-      {
-        "title": "真正的终端，真实兼容",
-        "detail": "PTY 提供真实 shell 进程；Alacritty VT 状态机解析终端行为。复杂 TUI、全屏 vim 和 SSH 都在熟悉的终端环境内运行。"
-      },
-      {
-        "title": "中文输入，落笔在正确的位置",
-        "detail": "中文输入法候选框随光标走，正在组合的文字不会提前写入 PTY。复制粘贴支持多行确认，避免意外把命令发给 shell。"
-      },
-      {
-        "title": "窗口只做刚刚好的事",
-        "detail": "会话列表、标签、shell、工作目录与仓库信息自然排在一起；其他面板按需开启，不改变原生终端的使用习惯。"
-      }
-    ],
-    "install": "cargo run --locked",
-    "downloadUrl": "https://github.com/fzf54122/siskin#building",
+    "sourceRepo": "siskin",
+    "legacySlug": "siskin",
+    "legacyHash": "siskin",
+    "kind": "Linux terminal",
+    "summary": "A real shell, in a considered workspace.",
+    "description": "A Linux terminal built around real PTYs and VT parsing, with session management, splits, and an optional context drawer.",
+    "color": "#9cb8f0",
+    "screen": "siskin",
+    "command": "cargo run --locked",
+    "commandLabel": "Run from the siskin repository",
     "docs": "https://github.com/fzf54122/siskin#readme",
-    "accent": "#b9e99a",
-    "icon": "⌁",
-    "featured": false,
-    "status": "开发中",
-    "group": "DESKTOP TOOLS"
+    "features": ["Runs the login shell in an independent PTY", "Split panes restore their layout on restart", "Linux is the target platform; other platforms are compile-only"]
   },
   {
-    "slug": "resource-pulse",
-    "repo": "resource-pulse",
     "name": "Pulse",
-    "symbol": "04",
-    "english": "YOUR SYSTEM, IN RHYTHM",
-    "category": "系统工具",
-    "title": "看见系统的节奏。",
-    "description": "原生 Linux 系统资源监控器。一眼看到 CPU、内存、网络、存储、活跃进程与真实的资源历史，不上传本地数据。",
-    "chips": [
-      "Rust 原生应用",
-      "GPU UI",
-      "本地运行"
-    ],
-    "highlight": "你的系统，只有你自己看得见。",
-    "detail": "Pulse 是用 GPUI 构建的原生 Linux 资源监控器，没有 WebView。不把采集数据上传到其他服务；资源趋势使用本地实际采样，还可以暂停、比较范围和查看单个进程。",
-    "capabilities": [
-      {
-        "title": "一眼看到机器的状态",
-        "detail": "精简资源概览展示 CPU、内存、网络和存储；进程列表按名称及 CPU、内存占用排序，分页查看并打开详情。"
-      },
-      {
-        "title": "原生绘制，轻快相伴",
-        "detail": "GPU 原生界面绘制，不把网页塞进桌面，也不要求安装 Zed。关闭窗口时可以按习惯选择最合适的行为。"
-      },
-      {
-        "title": "数据只留在自己的机器",
-        "detail": "独立线程采集系统指标，图表呈现真实本地时间采样。不会远传指标，不会替用户结束进程。"
-      }
-    ],
-    "install": "cargo run --release --locked",
-    "downloadUrl": "https://github.com/fzf54122/resource-pulse/releases/latest",
+    "slug": "pulse-monitor",
+    "repo": "pulse-monitor",
+    "sourceRepo": "resource-pulse",
+    "legacySlug": "resource-pulse",
+    "legacyHash": "resource-pulse",
+    "kind": "System monitor",
+    "summary": "See what your system is doing.",
+    "description": "A native Linux resource monitor for CPU, memory, network, storage capacity, processes, and local history. Metrics are read and displayed on-device, not uploaded.",
+    "color": "#8be0d2",
+    "screen": "pulse",
+    "command": "cargo run --release --locked",
+    "commandLabel": "Build from the resource-pulse repository",
+    "release": "https://github.com/fzf54122/resource-pulse/releases/tag/v0.1.1",
     "docs": "https://github.com/fzf54122/resource-pulse#readme",
-    "accent": "#d4b6f4",
-    "icon": "◌",
-    "featured": false,
-    "status": "可下载",
-    "group": "SYSTEM TOOLS"
+    "features": ["Overview, process list, resource history, and settings", "Metrics stay local; history is held for the current run", "Debian package build instructions are documented; packages are not auto-published"]
   },
   {
-    "slug": "deepin-desktop-manager",
-    "repo": "deepin-desktop-manager",
-    "name": "Desktop Manager",
-    "symbol": "05",
-    "english": "YOUR APPLICATIONS, IN ORDER",
-    "category": "桌面工具",
-    "title": "桌面的入口，终于都归你管。",
-    "description": "一站整理 Deepin / Linux 应用启动项。安全浏览和编辑 .desktop 文件，把系统菜单真正变成你自己的。",
-    "chips": [
-      "Linux / Deepin",
-      ".desktop",
-      "Electron"
-    ],
-    "highlight": "管理应用入口，不必直接碰系统权限。",
-    "detail": "扫描用户、系统、Flatpak 等多个应用目录，合并展示已安装应用；可编辑、复制、创建和删除启动项。系统目录中的文件保持只读；更新用户目录覆盖项时自动留下备份。",
-    "capabilities": [
-      {
-        "title": "整合多个应用来源",
-        "detail": "组合扫描用户、系统和 Flatpak 导出目录，按 XDG 规则合并项目并识别覆盖关系。"
-      },
-      {
-        "title": "安全地编辑启动项",
-        "detail": "修改用户目录下的应用入口，也可以原样编辑未在常用字段中展示的内容。"
-      },
-      {
-        "title": "系统入口默认只读",
-        "detail": "遇到系统级项目，会建议复制到用户目录再覆盖修改；删除时自动备份，降低误操作影响。"
-      }
-    ],
-    "install": "https://github.com/fzf54122/deepin-desktop-manager/releases/latest",
-    "downloadUrl": "https://github.com/fzf54122/deepin-desktop-manager/releases/latest",
+    "name": "Folio",
+    "slug": "folio-launcher",
+    "repo": "folio-launcher",
+    "sourceRepo": "deepin-desktop-manager",
+    "legacySlug": "desktop-entry-manager",
+    "legacyHash": "deepin-desktop-manager",
+    "kind": "Desktop entry manager",
+    "summary": "Manage desktop entries on Linux.",
+    "description": "A Linux desktop application for managing .desktop entries. The v0.2.0 GitHub release provides a Debian package.",
+    "color": "#e5a2bd",
+    "screen": "folio",
+    "release": "https://github.com/fzf54122/deepin-desktop-manager/releases/tag/v0.2.0",
     "docs": "https://github.com/fzf54122/deepin-desktop-manager#readme",
-    "accent": "#86c9fc",
-    "icon": "▤",
-    "featured": false,
-    "status": "已发布",
-    "group": "DESKTOP TOOLS"
+    "features": ["Desktop-entry GUI", "Debian package available from the v0.2.0 release", "Linux / Deepin project; the README has no screenshots"]
   },
   {
+    "name": "Keel",
     "slug": "keel",
     "repo": "keel",
-    "name": "Keel",
-    "symbol": "06",
-    "english": "A STRONGER START FOR APIS",
-    "category": "后端开发",
-    "title": "先立龙骨，再长业务。",
-    "description": "让 FastAPI 有更熟悉、更稳妥的 Django REST Framework 开发手感。内含 SQLAlchemy、权限、安全、日志和清晰的业务分层。",
-    "chips": [
-      "FastAPI",
-      "SQLAlchemy 2.x",
-      "RBAC"
-    ],
-    "highlight": "工程规范和业务边界，不必每个项目从头摸索。",
-    "detail": "Keel 是一个帮助团队启动 FastAPI 项目的应用脚手架。提供熟悉的 ViewSet 模式、异步 SQLAlchemy、JWT 和 RBAC、审计日志与清晰的模块结构；使用 Copier 创建新项目。",
-    "capabilities": [
-      {
-        "title": "熟悉的 ViewSet 开发方式",
-        "detail": "使用 DRF 风格 ViewSet 构建 REST 接口，为常见 CRUD 操作设置统一的请求、权限和响应边界。"
-      },
-      {
-        "title": "适用于现代 Python 应用",
-        "detail": "SQLAlchemy 2.x async 会话、应用模块化、RBAC 与 JWT 认证，以开箱即用的默认配置作为项目起点。"
-      },
-      {
-        "title": "先选项目，再生成业务骨架",
-        "detail": "通过 Copier 生成新的、可独立部署的 FastAPI 项目，预置常用配置和必要目录结构。"
-      }
-    ],
-    "install": "uvx --from copier copier copy --trust gh:fzf54122/keel my-api",
-    "downloadUrl": "https://github.com/fzf54122/keel",
+    "sourceRepo": "keel",
+    "legacySlug": "keel",
+    "legacyHash": "keel",
+    "kind": "FastAPI scaffold",
+    "summary": "Start with structure. Grow into the work.",
+    "description": "A Copier-based FastAPI application scaffold with ViewSets, async SQLAlchemy, JWT, RBAC, auditing, and an example API.",
+    "color": "#c6adf5",
+    "screen": "keel",
+    "command": "uvx --from copier copier copy --trust gh:fzf54122/keel my-api",
+    "commandLabel": "Create a project from the Keel scaffold",
     "docs": "https://github.com/fzf54122/keel#readme",
-    "accent": "#edaa8b",
-    "icon": "K",
-    "featured": false,
-    "status": "已发布",
-    "group": "BACKEND"
+    "features": ["Copier generates a new project from the keel repository", "Async SQLAlchemy, JWT, RBAC, and an example API", "The scaffold depends on the fast_generic_api Python package"]
   },
   {
-    "slug": "fast_generic_api",
-    "repo": "fast_generic_api",
-    "name": "Fast Generic API",
-    "symbol": "07",
-    "english": "DRF COMFORT. FASTAPI POWER.",
-    "category": "后端开发",
-    "title": "熟悉的 DRF 手感，现代的 FastAPI 核心。",
-    "description": "基于 Pydantic 和 FastAPI 的异步 API 工具集。完整 CRUD、搜索、过滤、排序、分页、通用后台和策略灵活的认证授权。",
-    "chips": [
-      "Python",
-      "FastAPI",
-      "Async ORM"
-    ],
-    "highlight": "把重复的 REST API 模式，做成可以直接组合的构件。",
-    "detail": "Fast Generic API 是提供类 DRF API 开发体验的异步库：模型视图集和通用 mixin 覆盖常见读写，路由自动注册；可用过滤、搜索、排序、分页、模型权限和不同数据库后端实现自己的业务 API。",
-    "capabilities": [
-      {
-        "title": "一套 Mixin，组合你的 API",
-        "detail": "选择创建、查询、修改、批量操作和软删除等标准能力，把注意力放在自己的业务规则上。"
-      },
-      {
-        "title": "过滤、搜索和分页即插即用",
-        "detail": "统一处理过滤器、关键词搜索、排序和分页，让长列表接口既灵活也可预测。"
-      },
-      {
-        "title": "ORM 交给你的应用自己选",
-        "detail": "对接兼容的 SQLAlchemy 与 Tortoise ORM 后端，为项目已有数据模型使用同一种 API 架构。"
-      }
-    ],
-    "install": "pip install fast-generic-api==1.0.1",
-    "downloadUrl": "https://pypi.org/project/fast-generic-api/",
+    "name": "Facet",
+    "slug": "facet-api",
+    "repo": "facet-api",
+    "sourceRepo": "fast_generic_api",
+    "legacySlug": "fast_generic_api",
+    "legacyHash": "fast_generic_api",
+    "kind": "FastAPI components",
+    "summary": "Composable building blocks for API work.",
+    "description": "A FastAPI library providing reusable CRUD mixins, generic views, routing, filtering, pagination, and ORM backends.",
+    "color": "#f1b486",
+    "screen": "facet",
+    "command": "pip install fast-generic-api==1.0.1",
+    "commandLabel": "Install the existing PyPI package",
     "docs": "https://github.com/fzf54122/fast_generic_api#readme",
-    "accent": "#87c0fa",
-    "icon": "F",
-    "featured": false,
-    "status": "已发布",
-    "group": "BACKEND"
+    "features": ["PyPI package: fast-generic-api; Python module: fast_generic_api", "Tortoise ORM by default; SQLAlchemy async is optional", "Generic CRUD routes with filtering, search, and pagination"]
   },
   {
-    "slug": "rich-utils",
-    "repo": "rich-utils",
-    "name": "Rich Utils",
-    "symbol": "08",
-    "english": "A BETTER VIEW FROM THE TERMINAL",
-    "category": "开发体验",
-    "title": "终端，也可以清楚而从容。",
-    "description": "建立在 Rich 之上的可复用 Python CLI 工具箱。从结构化日志、进度指示与表格，到代码高亮和仪表盘，让命令行真正好用。",
-    "chips": [
-      "Python",
-      "CLI",
-      "15+ 组件"
-    ],
-    "highlight": "让每一次终端输出，都更容易读懂。",
-    "detail": "Rich Utils 把开发终端常用的展示与排版能力沉淀为同一套可复用模块。让终端应用更好地处理日志、进度、数据和布局，给命令行工具带来一致的输出体验。",
-    "capabilities": [
-      {
-        "title": "日志清晰，运行有序",
-        "detail": "彩色日志处理、日志轮转，以及文件与终端双重输出，帮助快速捕捉运行现场。"
-      },
-      {
-        "title": "关键状态一眼可见",
-        "detail": "提供表格、进度条、等待指示、实时仪表盘、统计组件和代码语法高亮。"
-      },
-      {
-        "title": "真实应用需要的工具都有",
-        "detail": "同时包括颜色、文件、计时、格式转换与布局工具，让 CLI 更完整、更易于测试。"
-      }
-    ],
-    "install": "git clone https://github.com/fzf54122/rich-utils.git\ncd rich-utils\npip install -e .",
-    "downloadUrl": "https://github.com/fzf54122/rich-utils",
+    "name": "Lilt",
+    "slug": "lilt-cli",
+    "repo": "lilt-cli",
+    "sourceRepo": "rich-utils",
+    "legacySlug": "rich-utils",
+    "legacyHash": "rich-utils",
+    "kind": "Python CLI library",
+    "summary": "A little more signal in the terminal.",
+    "description": "A Python utility library built on Rich, with handlers for logs, progress, tables, dashboards, and more.",
+    "color": "#f3d47c",
+    "screen": "lilt",
+    "command": "git clone https://github.com/fzf54122/rich-utils.git\ncd rich-utils\npip install -e .",
+    "commandLabel": "Clone the existing repository and install editable",
     "docs": "https://github.com/fzf54122/rich-utils#readme",
-    "accent": "#eecc76",
-    "icon": "✳",
-    "featured": false,
-    "status": "开源可用",
-    "group": "DEVELOPER TOOLS"
+    "features": ["A collection of Python utilities, not a standalone lilt command", "Logging, progress, tables, dashboards, and syntax highlighting", "Python 3.12+ per the README"]
   },
   {
-    "slug": "network-cli-demo",
-    "repo": "network-cli-demo",
-    "name": "Network CLI",
-    "symbol": "09",
-    "english": "TCP WITHOUT THE MYSTERY",
-    "category": "开发体验",
-    "title": "用一个命令，看懂一次 TCP 对话。",
-    "description": "以 Rust 和 Tokio 构建的轻量客户端与服务端练习。启动服务器、连接目标、发送内容，观察完整的请求与响应。",
-    "chips": [
-      "Rust",
-      "Tokio",
-      "TCP"
-    ],
-    "highlight": "把客户端和服务器之间发生的事，亲手跑一遍。",
-    "detail": "一个直接、易读的 Rust TCP 网络 CLI 教学示例，展示异步监听、客户端连接、请求数据接收和服务端响应，适合学习最基础的网络通信程序结构。",
-    "capabilities": [
-      {
-        "title": "客户端与服务器都在同一个程序",
-        "detail": "选择 server 模式监听地址，或启动 client 模式连接远端端口并发送自定义内容。"
-      },
-      {
-        "title": "逐个理解一次网络往返",
-        "detail": "看到服务端启动、客户端建立连接、发送负载与返回确认信息的实际过程。"
-      },
-      {
-        "title": "围绕 Tokio 的简洁例子",
-        "detail": "把异步任务、监听循环、网络套接字和 CLI 参数放进一个容易读懂的小项目中。"
-      }
-    ],
-    "install": "git clone https://github.com/fzf54122/network-cli-demo.git\ncd network-cli-demo\ncargo run -- server",
-    "downloadUrl": "https://github.com/fzf54122/network-cli-demo",
+    "name": "Echo",
+    "slug": "echo-tcp",
+    "repo": "echo-tcp",
+    "sourceRepo": "network-cli-demo",
+    "legacySlug": "rust-network-cli",
+    "legacyHash": "network-cli-demo",
+    "kind": "TCP client and server",
+    "summary": "Send a payload. See the round trip.",
+    "description": "A Rust TCP client/server demo: run a local listener, send it a payload, and receive an echoed response.",
+    "color": "#97c7ee",
+    "screen": "echo",
+    "command": "git clone https://github.com/fzf54122/network-cli-demo.git\ncd network-cli-demo\ncargo run -- server",
+    "commandLabel": "Clone the existing repository and start its server",
     "docs": "https://github.com/fzf54122/network-cli-demo#readme",
-    "accent": "#83c9d3",
-    "icon": "⌘",
-    "featured": false,
-    "status": "开源可用",
-    "group": "DEVELOPER TOOLS"
+    "features": ["Server listens on 127.0.0.1:8080 by default", "Client sends a payload and receives an echo", "No release installer or named installed binary is documented"]
   }
 ]

@@ -1,13 +1,13 @@
 {
-  "name": "wildfire-labs-site",
+  "name": "fzf-open-source-portfolio",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --base /",
-    "build": "vite build --base=./ && node scripts/finalize.mjs",
-    "build:standalone": "vite build --base=./",
-    "preview": "vite preview --host 127.0.0.1 --base /"
+    "dev": "node scripts/finalize.mjs && vite preview --host 127.0.0.1 --base /",
+    "build": "node scripts/finalize.mjs",
+    "export:products": "node scripts/export-products.mjs",
+    "preview": "node scripts/finalize.mjs && vite preview --host 127.0.0.1 --base / --bypass-lock"
   },
   "devDependencies": {
     "vite": "8.4.3"

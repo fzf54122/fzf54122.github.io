@@ -1,4 +1,4 @@
-name: Deploy Wildfire Labs
+name: Publish fzf portfolio
 on:
   push:
     branches: [main]
