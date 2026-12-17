@@ -3,6 +3,7 @@ const rgb = item.color.match(/[a-f\d]{2}/gi).map(value => parseInt(value, 16));
 const high = Math.max(...rgb), delta = high - Math.min(...rgb);
 const hue = high === rgb[0] ? (rgb[1] - rgb[2]) / delta : high === rgb[1] ? (rgb[2] - rgb[0]) / delta + 2 : (rgb[0] - rgb[1]) / delta + 4;
 document.querySelector('.particle-backdrop').style.filter = 'hue-rotate(' + Math.round((delta ? hue * 60 : 0) - 275) + 'deg)';
+const formatCode = text => String(text ?? '').replace(/[&<>"']/g, character => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[character])).replace(/(https?:\/\/[^/\s]+)\//g, '$1/<wbr>').replace(/\/([^/\s]+\.(?:sh|exe|zip|deb|whl|toml|yaml|yml|json|js|ts|rs|py|wasm|woff2))(?![\w.])/gi, '/<span class="code-filename">$1</span>');
 const words = {
  en: {license:'License', projects:'Projects', docs:'Read the docs ↗', docsShort:'Docs', download:'Downloads ↗', source:'Source', profile:'Profile', allProjects:'← All projects', examples:'Explore workflows', example:'Workflow example', documentation:'Read documentation ↗', close:'Back to overview', previous:'Previous', next:'Next', copy:'Copy', copied:'✓ Copied', copyCommand:'Copy command', copyExample:'Copy example', selected:'Clipboard unavailable. Text selected — use your browser’s Copy command.', skip:'Skip to content', setup:'Get started', navigation:'Workflow navigation', primary:'Primary', links:'Project links'},
  zh: {license:'许可', projects:'全部作品', docs:'阅读文档 ↗', docsShort:'文档', download:'下载安装包 ↗', source:'源码', profile:'作者', allProjects:'← 全部作品', examples:'探索使用方式', example:'使用示例', documentation:'阅读完整文档 ↗', close:'返回概览', previous:'上一个', next:'下一个', copy:'复制', copied:'✓ 已复制', copyCommand:'复制命令', copyExample:'复制示例', selected:'无法写入剪贴板，已选中文本，请使用浏览器的复制功能。', skip:'跳转到正文', setup:'开始使用', navigation:'示例导航', primary:'主导航', links:'项目链接'}
@@ -41,7 +42,7 @@ const resetCopy = () => {
 const updateSetup = index => {
  setupIndex = index;
  const method = item.setupMethods[index];
- document.querySelector('#setup-code').textContent = method.code;
+ document.querySelector('#setup-code').innerHTML = formatCode(method.code);
  document.querySelector('#setup-panel pre').scrollLeft = 0;
  document.querySelector('[data-setup-hint]').textContent = method.hint[language];
  for (const [i, button] of setupButtons.entries()) {
@@ -57,7 +58,11 @@ const updateOperation = index => {
  operationIndex = index;
  const operation = item.locales[language].operations[index];
  document.querySelector('.example-code pre').scrollLeft = 0;
- for (const field of document.querySelectorAll('[data-operation-field]')) field.textContent = operation[field.dataset.operationField];
+ for (const field of document.querySelectorAll('[data-operation-field]')) {
+  const value = operation[field.dataset.operationField];
+  if (field.dataset.operationField === 'code') field.innerHTML = formatCode(value);
+  else field.textContent = value;
+ }
  document.querySelector('.operation-counter').textContent = `${String(index + 1).padStart(2, '0')} / ${String(operationButtons.length).padStart(2, '0')}`;
  for (const [i, button] of operationButtons.entries()) {
   const title = item.locales[language].operations[i].title;
@@ -112,6 +117,7 @@ const scheduleClose = () => {
 const setLanguage = value => {
  language = value;
  const locale = item.locales[value];
+  document.querySelector('#setup-code').innerHTML = formatCode(item.setupMethods[setupIndex].code);
  const labels = words[value];
  document.documentElement.lang = value === 'zh' ? 'zh-CN' : 'en';
  document.title = item.name + ' — ' + locale.summary + ' | fzf';

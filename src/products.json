@@ -15,7 +15,11 @@
     "commandLabel": "Install the binary and Claude Code / Codex plugin",
     "release": "https://github.com/fzf54122/proof/releases/tag/v0.2.1",
     "docs": "https://github.com/fzf54122/proof#readme",
-    "features": ["YAML-defined task loops with dependency-aware execution", "JSON reports include failed tasks and evidence excerpts", "The install script sets up the neo-runner binary and plugin"]
+    "features": [
+      "YAML-defined task loops with dependency-aware execution",
+      "JSON reports include failed tasks and evidence excerpts",
+      "The install script sets up the neo-runner binary and plugin"
+    ]
   },
   {
     "name": "Tandem",
@@ -31,7 +35,11 @@
     "screen": "tandem",
     "release": "https://github.com/fzf54122/tandem/releases/tag/v0.1.2",
     "docs": "https://github.com/fzf54122/tandem#readme",
-    "features": ["GUI, TUI, and CLI workflows", "tsync and turbosync-agent identifiers remain unchanged", "Packaging is configured for Windows, Linux, and macOS in Actions"]
+    "features": [
+      "GUI, TUI, and CLI workflows",
+      "tsync and turbosync-agent identifiers remain unchanged",
+      "Packaging is configured for Windows, Linux, and macOS in Actions"
+    ]
   },
   {
     "name": "Siskin",
@@ -48,7 +56,11 @@
     "command": "cargo run --locked",
     "commandLabel": "Run from the siskin repository",
     "docs": "https://github.com/fzf54122/siskin#readme",
-    "features": ["Runs the login shell in an independent PTY", "Split panes restore their layout on restart", "Linux is the target platform; other platforms are compile-only"]
+    "features": [
+      "Runs the login shell in an independent PTY",
+      "Split panes restore their layout on restart",
+      "Linux is the target platform; other platforms are compile-only"
+    ]
   },
   {
     "name": "Pulse",
@@ -66,7 +78,11 @@
     "commandLabel": "Build from the pulse repository",
     "release": "https://github.com/fzf54122/pulse/releases/tag/v0.1.1",
     "docs": "https://github.com/fzf54122/pulse#readme",
-    "features": ["Overview, process list, resource history, and settings", "Metrics stay local; history is held for the current run", "Debian package build instructions are documented; packages are not auto-published"]
+    "features": [
+      "Overview, process list, resource history, and settings",
+      "Metrics stay local; history is held for the current run",
+      "Debian package build instructions are documented; packages are not auto-published"
+    ]
   },
   {
     "name": "Folio",
@@ -82,7 +98,11 @@
     "screen": "folio",
     "release": "https://github.com/fzf54122/folio/releases/tag/v0.2.0",
     "docs": "https://github.com/fzf54122/folio#readme",
-    "features": ["Desktop-entry GUI", "Debian package available from the v0.2.0 release", "Linux / Deepin project; the README has no screenshots"]
+    "features": [
+      "Desktop-entry GUI",
+      "Debian package available from the v0.2.0 release",
+      "Linux / Deepin project; the README has no screenshots"
+    ]
   },
   {
     "name": "Keel",
@@ -99,7 +119,11 @@
     "command": "uvx --from copier copier copy --trust gh:fzf54122/keel my-api",
     "commandLabel": "Create a project from the Keel scaffold",
     "docs": "https://github.com/fzf54122/keel#readme",
-    "features": ["Copier generates a new project from the keel repository", "Async SQLAlchemy, JWT, RBAC, and an example API", "The scaffold depends on the fast_generic_api Python package"]
+    "features": [
+      "Copier generates a new project from the keel repository",
+      "Async SQLAlchemy, JWT, RBAC, and an example API",
+      "The scaffold depends on the fast_generic_api Python package"
+    ]
   },
   {
     "name": "Facet",
@@ -116,7 +140,12 @@
     "command": "pip install fast-generic-api==1.0.1",
     "commandLabel": "Install the existing PyPI package",
     "docs": "https://github.com/fzf54122/facet#readme",
-    "features": ["PyPI package: fast-generic-api; Python module: fast_generic_api", "Tortoise ORM by default; SQLAlchemy async is optional", "Generic CRUD routes with filtering, search, and pagination"]
+    "features": [
+      "PyPI package: fast-generic-api; Python module: fast_generic_api",
+      "Tortoise ORM by default; SQLAlchemy async is optional",
+      "Generic CRUD routes with filtering, search, and pagination"
+    ],
+    "tag": "https://github.com/fzf54122/facet/tree/v1.0.1"
   },
   {
     "name": "Lilt",
@@ -133,7 +162,11 @@
     "command": "git clone https://github.com/fzf54122/lilt.git\ncd lilt\npip install -e .",
     "commandLabel": "Clone the existing repository and install editable",
     "docs": "https://github.com/fzf54122/lilt#readme",
-    "features": ["A collection of Python utilities, not a standalone lilt command", "Logging, progress, tables, dashboards, and syntax highlighting", "Python 3.12+ per the README"]
+    "features": [
+      "A collection of Python utilities, not a standalone lilt command",
+      "Logging, progress, tables, dashboards, and syntax highlighting",
+      "Python 3.12+ per the README"
+    ]
   },
   {
     "name": "Echo",
@@ -150,6 +183,10 @@
     "command": "git clone https://github.com/fzf54122/echo.git\ncd echo\ncargo run -- server",
     "commandLabel": "Clone the existing repository and start its server",
     "docs": "https://github.com/fzf54122/echo#readme",
-    "features": ["Server listens on 127.0.0.1:8080 by default", "Client sends a payload and receives an echo", "No release installer or named installed binary is documented"]
+    "features": [
+      "Server listens on 127.0.0.1:8080 by default",
+      "Client sends a payload and receives an echo",
+      "No release installer or named installed binary is documented"
+    ]
   }
 ]

@@ -11,6 +11,7 @@ const {name, repo, color} = product;
 const item = {name, repo, color, docs: content.docs, release: content.release, setupMethods: content.setupMethods, locales: {zh: content.zh, en: content.en}};
 const template = await readFile(path.join(root, 'template.html'), 'utf8');
 const escape = text => String(text ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+const formatCode = text => escape(text).replace(/\/([^/\s]+\.(?:sh|exe|zip|deb|whl|toml|yaml|yml|json|js|ts|rs|py|wasm|woff2))(?![\w.])/gi, '/<span class="code-filename">$1</span>').replace(/(https?:\/\/[^/\s]+)\//g, '$1/<wbr>');
 const json = value => JSON.stringify(value).replace(/</g, '\\u003c');
 const owner = 'https://github.com/fzf54122';
 item.source = `${owner}/${item.repo}`;
@@ -43,7 +44,7 @@ const page = `<div class="product-stage">
    <section class="product-setup" aria-label="Get started">
     ${setupTabs}
     <div id="setup-panel" ${item.setupMethods.length > 1 ? `role="tabpanel" aria-labelledby="setup-${escape(setup.id)}"` : ''}>
-     <div class="command-box"><span aria-hidden="true" class="command-prompt">$</span><pre tabindex="0" aria-label="Setup command"><code id="setup-code">${escape(setup.code)}</code></pre><button type="button" class="copy-button" data-copy="setup" aria-label="Copy command"><span data-copy-text>Copy</span></button></div>
+     <div class="command-box"><span aria-hidden="true" class="command-prompt">$</span><pre tabindex="0" aria-label="Setup command"><code id="setup-code">${formatCode(setup.code)}</code></pre><button type="button" class="copy-button" data-copy="setup" aria-label="Copy command"><span data-copy-text>Copy</span></button></div>
      <p class="setup-hint" data-setup-hint>${escape(setup.hint.en)}</p>
     </div>
     <div class="product-links">${links}</div>
@@ -55,7 +56,7 @@ const page = `<div class="product-stage">
  <section id="operation-preview" hidden aria-labelledby="operation-title">
   <div class="operation-toolbar"><span class="example-label" data-label="example">Workflow example</span><button type="button" data-close-preview><span data-label="close">Back to overview</span><span aria-hidden="true"> ×</span></button></div>
   <div class="operation-content"><p class="operation-counter" aria-hidden="true">01 / ${locale.operations.length.toString().padStart(2, '0')}</p><h2 id="operation-title" aria-live="polite" data-operation-field="title">${escape(firstOperation.title)}</h2><p data-operation-field="body">${escape(firstOperation.body)}</p>
-   <div class="example-code"><pre tabindex="0" aria-label="Workflow example"><code id="operation-code" data-operation-field="code">${escape(firstOperation.code)}</code></pre><button type="button" class="copy-button" data-copy="operation" aria-label="Copy example"><span data-copy-text>Copy</span></button></div>
+   <div class="example-code"><pre tabindex="0" aria-label="Workflow example"><code id="operation-code" data-operation-field="code">${formatCode(firstOperation.code)}</code></pre><button type="button" class="copy-button" data-copy="operation" aria-label="Copy example"><span data-copy-text>Copy</span></button></div>
    <p class="operation-note" data-operation-field="note">${escape(firstOperation.note)}</p><a class="product-link" href="${escape(item.docs)}" data-label="documentation">Read documentation ↗</a>
   </div>
   <nav class="operation-pagination" aria-label="Workflow navigation"><button type="button" data-operation-step="-1"><span aria-hidden="true">← </span><span data-label="previous">Previous</span></button><button type="button" data-operation-step="1"><span data-label="next">Next</span><span aria-hidden="true"> →</span></button></nav>
