@@ -32,7 +32,7 @@ const stencil = await readFile(path.join(refs, 'stencil/index.html'), 'utf8');
 // Repeat only the recovered product-star node; retain the captured footer and layout.
 const stars = [...stencil.matchAll(/<a\b[^>]*class="landing-star[^>]*>[\s\S]*?<\/a>/g)];
 if (stars.length !== 2) throw new Error('Expected the two captured Stencil product stars.');
-const positions = [[18,24],[48,40],[72,25],[22,57],[48,16],[78,55],[31,75],[58,74],[68,41]];
+const positions = [[18,24],[48,40],[65,30],[22,57],[48,16],[78,55],[31,75],[58,74],[68,41]];
 const homeStars = products.map((item, index) => stars[index % 2][0]
   .replace(/data-hk="[^"]*"/g, '')
   .replace(/href="[^"]*"/, `href="https://fzf54122.github.io/${escape(item.repo)}/" aria-label="${escape(item.name)}"`)
@@ -48,16 +48,22 @@ home = home.replace('class="landing-stage landing-intro"', 'class="landing-stage
 .landing-star-icon { filter: drop-shadow(0 1px 3px #09090b) drop-shadow(0 0 2px #09090b); }
 .landing-star:focus-visible { color: #fff; background: rgb(9 9 11 / 85%); z-index: 2; }
 .landing-star:hover { color: #fff; z-index: 2; }
+.landing-star-label {
+  background: #09090b;
+  border-radius: 2px;
+  box-shadow: 0 0 0 5px #09090b, 0 0 12px 8px rgb(9 9 11 / 92%);
+  text-shadow: 0 1px 4px #000, 0 0 9px #000;
+}
 @media (max-width: 640px) {
   .landing-foot { bottom: 11% !important; flex-direction: row !important; gap: 20px !important; left: 50% !important; transform: translateX(-50%) !important; }
   .landing-lockup { font-size: 30px !important; }
   .landing-actions { flex-shrink: 0; }
   #home-language { white-space: nowrap; }
-  .landing-star-label { position: absolute; left: 43px; padding: 8px; background: #09090b; }
+  .landing-star-label { position: absolute; left: 43px; padding: 8px; margin: 0; background: #09090b; }
   .landing-star:nth-of-type(3n) .landing-star-label { left: auto; right: 43px; }
   .landing-star:nth-of-type(1) { --star-x: 17% !important; --star-y: 17% !important; }
   .landing-star:nth-of-type(2) { --star-x: 48% !important; --star-y: 28% !important; }
-  .landing-star:nth-of-type(3) { --star-x: 74% !important; --star-y: 19% !important; }
+  .landing-star:nth-of-type(3) { --star-x: 74% !important; --star-y: 21% !important; }
   .landing-star:nth-of-type(4) { --star-x: 21% !important; --star-y: 40% !important; }
   .landing-star:nth-of-type(5) { --star-x: 52% !important; --star-y: 49% !important; }
   .landing-star:nth-of-type(6) { --star-x: 81% !important; --star-y: 37% !important; }
@@ -65,13 +71,19 @@ home = home.replace('class="landing-stage landing-intro"', 'class="landing-stage
   .landing-star:nth-of-type(8) { --star-x: 48% !important; --star-y: 70% !important; }
   .landing-star:nth-of-type(9) { --star-x: 80% !important; --star-y: 61% !important; }
 }
+@media (max-width: 640px) and (max-height: 580px) {
+  .landing-star:nth-of-type(3) { --star-y: 17% !important; }
+}
 @media (hover: none) {
   .landing-star-glyph { opacity: 1 !important; }
   .landing-star-logo { opacity: 0 !important; }
   .landing-star-label { clip-path: inset(0 100% 0 0) !important; }
-  .landing-star:focus .landing-star-glyph { opacity: 0 !important; }
-  .landing-star:focus .landing-star-logo { opacity: 1 !important; }
-  .landing-star:focus .landing-star-label { clip-path: inset(0) !important; }
+  .landing-star:focus .landing-star-glyph,
+  .landing-star[data-pointer="mouse"]:hover .landing-star-glyph { opacity: 0 !important; }
+  .landing-star:focus .landing-star-logo,
+  .landing-star[data-pointer="mouse"]:hover .landing-star-logo { opacity: 1 !important; }
+  .landing-star:focus .landing-star-label,
+  .landing-star[data-pointer="mouse"]:hover .landing-star-label { clip-path: inset(0) !important; }
 }
 </style></head>`)
   .replace('</body>', runtimeTag + '</body>');

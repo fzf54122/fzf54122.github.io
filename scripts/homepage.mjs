@@ -15,9 +15,13 @@ export async function finalizeHomepage(dist) {
 // Touch has no hover: reveal the destination on the first tap, follow on the second.
 for (const node of document.querySelectorAll('.landing-star')) {
   let alreadyFocused = false;
-  node.addEventListener('pointerdown', () => { alreadyFocused = document.activeElement === node; });
+  node.addEventListener('pointerenter', event => { node.dataset.pointer = event.pointerType; });
+  node.addEventListener('pointerdown', event => {
+    alreadyFocused = document.activeElement === node;
+    node.dataset.pointer = event.pointerType;
+  });
   node.addEventListener('click', event => {
-    if (matchMedia('(hover: none)').matches && event.detail > 0 && !alreadyFocused) {
+    if (node.dataset.pointer !== 'mouse' && event.detail > 0 && !alreadyFocused) {
       event.preventDefault();
       node.focus();
     }
