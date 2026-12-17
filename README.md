@@ -6,15 +6,15 @@ A static portfolio for `fzf54122`. Its English-default homepage adapts the layou
 
 Each homepage link uses the canonical repository slug from `src/products.json`:
 
-- [Proof](https://fzf54122.github.io/proof-runner/)
-- [Tandem](https://fzf54122.github.io/tandem-sync/)
+- [Proof](https://fzf54122.github.io/proof/)
+- [Tandem](https://fzf54122.github.io/tandem/)
 - [Siskin](https://fzf54122.github.io/siskin/)
-- [Pulse](https://fzf54122.github.io/pulse-monitor/)
-- [Folio](https://fzf54122.github.io/folio-launcher/)
+- [Pulse](https://fzf54122.github.io/pulse/)
+- [Folio](https://fzf54122.github.io/folio/)
 - [Keel](https://fzf54122.github.io/keel/)
-- [Facet](https://fzf54122.github.io/facet-api/)
-- [Lilt](https://fzf54122.github.io/lilt-cli/)
-- [Echo](https://fzf54122.github.io/echo-tcp/)
+- [Facet](https://fzf54122.github.io/facet/)
+- [Lilt](https://fzf54122.github.io/lilt/)
+- [Echo](https://fzf54122.github.io/echo/)
 
 The root homepage is published at <https://fzf54122.github.io/>. Its language toggle switches the homepage labels and metadata between English (default) and Chinese; it does not translate the product pages from the root site.
 
