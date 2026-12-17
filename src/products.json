@@ -1,8 +1,8 @@
 [
   {
     "name": "Proof",
-    "slug": "proof-runner",
-    "repo": "proof-runner",
+    "slug": "proof",
+    "repo": "proof",
     "sourceRepo": "neo-runner",
     "legacySlug": "neo-runner",
     "legacyHash": "neo-runner",
@@ -11,16 +11,16 @@
     "description": "A completion gate for coding agents: run a repository loop, return JSON evidence, and fail the check when required tasks do not pass.",
     "color": "#a6f0cf",
     "screen": "proof",
-    "command": "curl -fsSL https://raw.githubusercontent.com/fzf54122/neo-runner/main/scripts/install.sh | bash\nneo-runner --version",
+    "command": "curl -fsSL https://raw.githubusercontent.com/fzf54122/proof/main/scripts/install.sh | bash\nneo-runner --version",
     "commandLabel": "Install the binary and Claude Code / Codex plugin",
-    "release": "https://github.com/fzf54122/neo-runner/releases/tag/v0.2.1",
-    "docs": "https://github.com/fzf54122/neo-runner#readme",
+    "release": "https://github.com/fzf54122/proof/releases/tag/v0.2.1",
+    "docs": "https://github.com/fzf54122/proof#readme",
     "features": ["YAML-defined task loops with dependency-aware execution", "JSON reports include failed tasks and evidence excerpts", "The install script sets up the neo-runner binary and plugin"]
   },
   {
     "name": "Tandem",
-    "slug": "tandem-sync",
-    "repo": "tandem-sync",
+    "slug": "tandem",
+    "repo": "tandem",
     "sourceRepo": "turbo_sync",
     "legacySlug": "turbosync",
     "legacyHash": "turbo_sync",
@@ -29,8 +29,8 @@
     "description": "A Rust file synchronization toolkit with graphical, terminal, and command-line interfaces plus turbosync-agent.",
     "color": "#e9b977",
     "screen": "tandem",
-    "release": "https://github.com/fzf54122/turbo_sync/releases/tag/v0.1.2",
-    "docs": "https://github.com/fzf54122/turbo_sync#readme",
+    "release": "https://github.com/fzf54122/tandem/releases/tag/v0.1.2",
+    "docs": "https://github.com/fzf54122/tandem#readme",
     "features": ["GUI, TUI, and CLI workflows", "tsync and turbosync-agent identifiers remain unchanged", "Packaging is configured for Windows, Linux, and macOS in Actions"]
   },
   {
@@ -52,8 +52,8 @@
   },
   {
     "name": "Pulse",
-    "slug": "pulse-monitor",
-    "repo": "pulse-monitor",
+    "slug": "pulse",
+    "repo": "pulse",
     "sourceRepo": "resource-pulse",
     "legacySlug": "resource-pulse",
     "legacyHash": "resource-pulse",
@@ -63,15 +63,15 @@
     "color": "#8be0d2",
     "screen": "pulse",
     "command": "cargo run --release --locked",
-    "commandLabel": "Build from the resource-pulse repository",
-    "release": "https://github.com/fzf54122/resource-pulse/releases/tag/v0.1.1",
-    "docs": "https://github.com/fzf54122/resource-pulse#readme",
+    "commandLabel": "Build from the pulse repository",
+    "release": "https://github.com/fzf54122/pulse/releases/tag/v0.1.1",
+    "docs": "https://github.com/fzf54122/pulse#readme",
     "features": ["Overview, process list, resource history, and settings", "Metrics stay local; history is held for the current run", "Debian package build instructions are documented; packages are not auto-published"]
   },
   {
     "name": "Folio",
-    "slug": "folio-launcher",
-    "repo": "folio-launcher",
+    "slug": "folio",
+    "repo": "folio",
     "sourceRepo": "deepin-desktop-manager",
     "legacySlug": "desktop-entry-manager",
     "legacyHash": "deepin-desktop-manager",
@@ -80,8 +80,8 @@
     "description": "A Linux desktop application for managing .desktop entries. The v0.2.0 GitHub release provides a Debian package.",
     "color": "#e5a2bd",
     "screen": "folio",
-    "release": "https://github.com/fzf54122/deepin-desktop-manager/releases/tag/v0.2.0",
-    "docs": "https://github.com/fzf54122/deepin-desktop-manager#readme",
+    "release": "https://github.com/fzf54122/folio/releases/tag/v0.2.0",
+    "docs": "https://github.com/fzf54122/folio#readme",
     "features": ["Desktop-entry GUI", "Debian package available from the v0.2.0 release", "Linux / Deepin project; the README has no screenshots"]
   },
   {
@@ -103,8 +103,8 @@
   },
   {
     "name": "Facet",
-    "slug": "facet-api",
-    "repo": "facet-api",
+    "slug": "facet",
+    "repo": "facet",
     "sourceRepo": "fast_generic_api",
     "legacySlug": "fast_generic_api",
     "legacyHash": "fast_generic_api",
@@ -115,13 +115,13 @@
     "screen": "facet",
     "command": "pip install fast-generic-api==1.0.1",
     "commandLabel": "Install the existing PyPI package",
-    "docs": "https://github.com/fzf54122/fast_generic_api#readme",
+    "docs": "https://github.com/fzf54122/facet#readme",
     "features": ["PyPI package: fast-generic-api; Python module: fast_generic_api", "Tortoise ORM by default; SQLAlchemy async is optional", "Generic CRUD routes with filtering, search, and pagination"]
   },
   {
     "name": "Lilt",
-    "slug": "lilt-cli",
-    "repo": "lilt-cli",
+    "slug": "lilt",
+    "repo": "lilt",
     "sourceRepo": "rich-utils",
     "legacySlug": "rich-utils",
     "legacyHash": "rich-utils",
@@ -130,15 +130,15 @@
     "description": "A Python utility library built on Rich, with handlers for logs, progress, tables, dashboards, and more.",
     "color": "#f3d47c",
     "screen": "lilt",
-    "command": "git clone https://github.com/fzf54122/rich-utils.git\ncd rich-utils\npip install -e .",
+    "command": "git clone https://github.com/fzf54122/lilt.git\ncd lilt\npip install -e .",
     "commandLabel": "Clone the existing repository and install editable",
-    "docs": "https://github.com/fzf54122/rich-utils#readme",
+    "docs": "https://github.com/fzf54122/lilt#readme",
     "features": ["A collection of Python utilities, not a standalone lilt command", "Logging, progress, tables, dashboards, and syntax highlighting", "Python 3.12+ per the README"]
   },
   {
     "name": "Echo",
-    "slug": "echo-tcp",
-    "repo": "echo-tcp",
+    "slug": "echo",
+    "repo": "echo",
     "sourceRepo": "network-cli-demo",
     "legacySlug": "rust-network-cli",
     "legacyHash": "network-cli-demo",
@@ -147,9 +147,9 @@
     "description": "A Rust TCP client/server demo: run a local listener, send it a payload, and receive an echoed response.",
     "color": "#97c7ee",
     "screen": "echo",
-    "command": "git clone https://github.com/fzf54122/network-cli-demo.git\ncd network-cli-demo\ncargo run -- server",
+    "command": "git clone https://github.com/fzf54122/echo.git\ncd echo\ncargo run -- server",
     "commandLabel": "Clone the existing repository and start its server",
-    "docs": "https://github.com/fzf54122/network-cli-demo#readme",
+    "docs": "https://github.com/fzf54122/echo#readme",
     "features": ["Server listens on 127.0.0.1:8080 by default", "Client sends a payload and receives an echo", "No release installer or named installed binary is documented"]
   }
 ]
