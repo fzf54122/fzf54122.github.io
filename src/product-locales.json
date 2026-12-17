@@ -1,66 +1,952 @@
 {
   "proof": {
-    "slug": "proof", "repo": "proof", "defaultLanguage": "zh",
-    "zh": {"name": "Proof", "kind": "编码 Agent 完工门禁", "summary": "不凭口头完成，用检查结果作证。", "description": "用 YAML 定义仓库检查循环，按依赖执行任务，以 JSON 返回失败任务与证据。只有检查通过，编码 Agent 才能声称完成。", "features": ["DAG 依赖调度、并发、重试与超时", "JSON 报告包含 failed_tasks 与 evidence", "neo-runner 二进制配合 Skill 与 Hook 使用"], "commandLabel": "安装二进制和 Claude / Codex 插件，再检查版本"},
-    "en": {"name": "Proof", "kind": "Coding-agent completion gate", "summary": "Evidence of completion, not a claim.", "description": "Define repository checks in YAML, execute tasks in dependency order, and return failed tasks and evidence as JSON. Coding agents can claim completion only when the checks pass.", "features": ["DAG scheduling, concurrency, retries, and timeouts", "JSON reports include failed_tasks and evidence", "The neo-runner binary works with a Skill and Hook"], "commandLabel": "Install the binary and Claude / Codex plugins, then check the version"},
+    "slug": "proof",
+    "repo": "proof",
+    "defaultLanguage": "en",
+    "zh": {
+      "name": "Proof",
+      "kind": "编码智能体完工门禁",
+      "summary": "完成，不只是一句声明。",
+      "description": "把格式检查、测试和代码检查写进 YAML。Proof 按依赖执行任务，用 JSON 汇总失败与证据，让编码智能体有据可依地交付。",
+      "features": [
+        "DAG 依赖调度、并发、重试与超时",
+        "JSON 报告包含 failed_tasks 与 evidence",
+        "neo-runner 二进制配合技能与停止钩子使用"
+      ],
+      "commandLabel": "安装二进制与智能体插件",
+      "operations": [
+        {
+          "id": "init",
+          "title": "初始化检查契约",
+          "body": "根据仓库根目录标记生成检查配置，运行前先检查 .agents/loop.yaml。",
+          "code": "neo-runner init",
+          "note": "在项目根目录运行；可用 --preset rust|go|python|node|generic 指定类型。"
+        },
+        {
+          "id": "plan",
+          "title": "执行前验证",
+          "body": "检查 YAML 并查看依赖执行计划，不启动配置中的任务。",
+          "code": "neo-runner validate -f .agents/loop.yaml\nneo-runner plan -f .agents/loop.yaml",
+          "note": "先修复配置错误或依赖环，再运行检查。"
+        },
+        {
+          "id": "verify",
+          "title": "运行完工门禁",
+          "body": "执行配置中的检查，用结构化证据代替口头声明。",
+          "code": "neo-runner run -f .agents/loop.yaml --output json",
+          "note": "退出码 0 且 ok: true 才通过。退出码 1 时查看 failed_tasks 与 evidence[].excerpt；退出码 2 表示配置加载失败。"
+        }
+      ]
+    },
+    "en": {
+      "name": "Proof",
+      "kind": "Coding-agent completion gate",
+      "summary": "Done is more than a claim.",
+      "description": "Put formatting, tests, and lint checks in YAML. Proof runs tasks in dependency order and reports failures with JSON evidence, giving coding agents a concrete gate before delivery.",
+      "features": [
+        "DAG scheduling, concurrency, retries, and timeouts",
+        "JSON reports include failed_tasks and evidence",
+        "The neo-runner binary works with a Skill and Hook"
+      ],
+      "commandLabel": "Install the binary and agent plugins",
+      "operations": [
+        {
+          "id": "init",
+          "title": "Initialize the contract",
+          "body": "Generate a starting gate from the repository’s root markers, then review .agents/loop.yaml before running it.",
+          "code": "neo-runner init",
+          "note": "Run in your project root. Use --preset rust|go|python|node|generic to override detection."
+        },
+        {
+          "id": "plan",
+          "title": "Validate before executing",
+          "body": "Check the YAML and inspect the dependency plan without launching the configured tasks.",
+          "code": "neo-runner validate -f .agents/loop.yaml\nneo-runner plan -f .agents/loop.yaml",
+          "note": "Fix configuration errors or dependency cycles before starting the gate."
+        },
+        {
+          "id": "verify",
+          "title": "Run the completion gate",
+          "body": "Execute the configured checks and read structured evidence instead of relying on a verbal claim.",
+          "code": "neo-runner run -f .agents/loop.yaml --output json",
+          "note": "Exit 0 with ok: true passes. On exit 1, read failed_tasks and evidence[].excerpt; exit 2 means configuration loading failed."
+        }
+      ]
+    },
     "command": "curl -fsSL https://raw.githubusercontent.com/fzf54122/proof/main/scripts/install.sh | bash\nneo-runner --version",
-    "docs": "https://github.com/fzf54122/proof/blob/main/README.md", "release": "https://github.com/fzf54122/proof/releases/tag/v0.2.1",
-    "preserve": ["neo-runner", "NEO_RUNNER_SKIP_PLUGINS", ".agents/loop.yaml"]
+    "setupMethods": [
+      {
+        "id": "installer",
+        "label": {
+          "zh": "安装脚本",
+          "en": "Installer"
+        },
+        "code": "curl -fsSL https://raw.githubusercontent.com/fzf54122/proof/main/scripts/install.sh | bash\nneo-runner --version",
+        "hint": {
+          "zh": "支持 Linux x86_64 与 Windows x86_64 的 Bash 环境。安装二进制及 Claude / Codex 插件；仅需二进制时设置 NEO_RUNNER_SKIP_PLUGINS=1。",
+          "en": "For Linux x86_64 or Windows x86_64 with Bash. Installs the binary and Claude / Codex plugins; set NEO_RUNNER_SKIP_PLUGINS=1 for the binary only."
+        }
+      },
+      {
+        "id": "cargo",
+        "label": {
+          "zh": "Cargo 源码安装",
+          "en": "Install with Cargo"
+        },
+        "code": "cargo install --git https://github.com/fzf54122/proof --tag v0.2.1 --bin neo-runner\nneo-runner --version",
+        "hint": {
+          "zh": "需要 Rust 与 Cargo。固定安装 v0.2.1 二进制，不安装智能体插件。",
+          "en": "Requires Rust and Cargo. Installs the v0.2.1 binary from source, without agent plugins."
+        }
+      }
+    ],
+    "docs": "https://github.com/fzf54122/proof/blob/main/README.md",
+    "release": "https://github.com/fzf54122/proof/releases/tag/v0.2.1",
+    "preserve": [
+      "neo-runner",
+      "NEO_RUNNER_SKIP_PLUGINS",
+      ".agents/loop.yaml"
+    ],
+    "license": "https://github.com/fzf54122/proof/blob/main/LICENSE"
   },
   "tandem": {
-    "slug": "tandem", "repo": "tandem", "defaultLanguage": "zh",
-    "zh": {"name": "Tandem", "kind": "文件同步工具", "summary": "图形界面、终端控制台与命令行，共用同步能力。", "description": "用 Rust 编写的文件同步工具，由本机后台 Agent 执行扫描、监听与传输，GUI、TUI 和 CLI 负责管理节点与任务。单向同步是当前最稳定的使用方式。", "features": ["本地目录同步与 Agent 间 QUIC 传输", "文件监听、同步日志与节点健康检查", "双向同步适合先在测试目录验证"], "commandLabel": "在仓库根目录构建 Agent 和 CLI，并启动桌面开发界面"},
-    "en": {"name": "Tandem", "kind": "File synchronization", "summary": "One sync engine, with GUI, TUI, and CLI workflows.", "description": "A Rust file synchronization toolkit. A local background agent scans, watches, and transfers files, while GUI, TUI, and CLI tools manage nodes and tasks. One-way sync is the most stable workflow today.", "features": ["Local folder sync and agent-to-agent QUIC transfers", "File watching, sync logs, and node health checks", "Validate two-way sync in test folders before using real data"], "commandLabel": "From the repository root, build the agent and CLI and launch the desktop development UI"},
-    "command": "make gui", "docs": "https://github.com/fzf54122/tandem/blob/master/README.md", "release": "https://github.com/fzf54122/tandem/releases/tag/v0.1.2",
-    "preserve": ["tsync", "tsync-gui", "turbosync-agent"]
+    "slug": "tandem",
+    "repo": "tandem",
+    "defaultLanguage": "en",
+    "zh": {
+      "name": "Tandem",
+      "kind": "文件同步工具",
+      "summary": "同步文件，随你掌控。",
+      "description": "在桌面、终端控制台或命令行管理目录同步。Tandem 用同一套后台服务扫描、监听和传输文件，连接本机目录、NAS 与远端设备。",
+      "features": [
+        "本地目录同步与 Agent 间 QUIC 传输",
+        "文件监听、同步日志与节点健康检查",
+        "单向同步优先；双向同步请先用测试目录验证"
+      ],
+      "commandLabel": "从源码启动桌面端或终端控制台",
+      "operations": [
+        {
+          "id": "dashboard",
+          "title": "终端同步控制台",
+          "body": "在一个界面查看任务、同步状态和最近活动；首次打开时自动初始化并按需启动本机后台服务。",
+          "code": "tsync dashboard",
+          "note": "选中任务后：s 同步、w 开启监听、x 停止监听、l 切换语言、q 退出。"
+        },
+        {
+          "id": "nodes",
+          "title": "连接远端 Agent",
+          "body": "先在远端启动后台服务，再在本机登记其传输地址。本机后台服务也需保持运行。",
+          "code": "# 在远端运行\ntsync agent run\n\n# 在本机另一终端运行\ntsync node add nas 192.168.1.20:38746\ntsync node list",
+          "note": "将示例地址换成远端地址。请使用可信网络，并通过 --cert-fingerprint <sha256> 配置远端证书指纹。"
+        },
+        {
+          "id": "watch",
+          "title": "同步并监听变化",
+          "body": "创建目录到远端的单向任务，手动同步后开启变化监听。先将节点和任务 ID 替换为列表中的实际值。",
+          "code": "tsync task add documents --source ~/Documents --target-node <node-id> --target-path /backup/Documents\ntsync task list\ntsync sync <task-id>\ntsync watch <task-id> start\ntsync logs --limit 20",
+          "note": "源目录中的删除也会同步到目标。使用 tsync watch <task-id> stop 停止监听；运行期间本机和远端后台服务需保持在线。"
+        }
+      ]
+    },
+    "en": {
+      "name": "Tandem",
+      "kind": "File synchronization",
+      "summary": "Your folders. In sync.",
+      "description": "Manage folder sync from a desktop app, terminal dashboard, or command line. One background service scans, watches, and transfers files between local folders, a NAS, and remote machines.",
+      "features": [
+        "Local folder sync and agent-to-agent QUIC transfers",
+        "File watching, sync logs, and node health checks",
+        "One-way sync first; try two-way sync in test folders"
+      ],
+      "commandLabel": "Launch the desktop app or terminal dashboard from source",
+      "operations": [
+        {
+          "id": "dashboard",
+          "title": "Control sync from the terminal",
+          "body": "See tasks, sync status, and recent activity in one view. The dashboard initializes local state and starts its background service when needed.",
+          "code": "tsync dashboard",
+          "note": "Select a task: s syncs, w starts watching, x stops watching, l switches language, and q exits."
+        },
+        {
+          "id": "nodes",
+          "title": "Connect a remote Agent",
+          "body": "Start the remote service, then register its transfer address on your local machine. Keep the local service running too.",
+          "code": "# On the remote machine\ntsync agent run\n\n# In another terminal on the local machine\ntsync node add nas 192.168.1.20:38746\ntsync node list",
+          "note": "Replace the sample address with your remote address. Use a trusted network and set the remote certificate fingerprint with --cert-fingerprint <sha256>."
+        },
+        {
+          "id": "watch",
+          "title": "Sync and follow changes",
+          "body": "Create a one-way folder task, sync it once, then watch for changes. Replace the node and task IDs with values from your lists first.",
+          "code": "tsync task add documents --source ~/Documents --target-node <node-id> --target-path /backup/Documents\ntsync task list\ntsync sync <task-id>\ntsync watch <task-id> start\ntsync logs --limit 20",
+          "note": "Deletions in the source also sync to the target. Stop watching with tsync watch <task-id> stop; keep both local and remote services online while syncing."
+        }
+      ]
+    },
+    "command": "git clone https://github.com/fzf54122/tandem.git\ncd tandem\nmake dashboard",
+    "setupMethods": [
+      {
+        "id": "terminal-source",
+        "label": {
+          "zh": "终端控制台",
+          "en": "Terminal dashboard"
+        },
+        "code": "git clone https://github.com/fzf54122/tandem.git\ncd tandem\nmake dashboard",
+        "hint": {
+          "zh": "需要 Rust、Cargo 和 make。此命令从源码构建并打开控制台，不需要桌面构建依赖。后续命令示例假定 tsync 已加入 PATH。",
+          "en": "Requires Rust, Cargo, and make. Builds and opens the dashboard without desktop build dependencies. The operation examples assume tsync is on your PATH."
+        }
+      },
+      {
+        "id": "desktop-source",
+        "label": {
+          "zh": "Linux x64 桌面端",
+          "en": "Linux x64 desktop"
+        },
+        "code": "git clone https://github.com/fzf54122/tandem.git\ncd tandem\nnpm --prefix crates/turbosync-gui ci\ncargo build -p turbosync-agent -p turbosync-cli\nmkdir -p crates/turbosync-gui/src-tauri/binaries\ncp target/debug/tsync crates/turbosync-gui/src-tauri/binaries/tsync-x86_64-unknown-linux-gnu\ncp target/debug/turbosync-agent crates/turbosync-gui/src-tauri/binaries/turbosync-agent-x86_64-unknown-linux-gnu\nmake gui",
+        "hint": {
+          "zh": "需要 Rust、make、Node.js 20 与图形桌面。先安装仓库 CI 列出的 Linux 桌面构建依赖：libwebkit2gtk-4.0-dev、libappindicator3-dev、librsvg2-dev、patchelf。命令按 CI 流程准备配套二进制后启动桌面端，仅适用于 Linux x64。",
+          "en": "Requires Rust, make, Node.js 20, and a graphical desktop. First install the Linux desktop build dependencies listed in CI: libwebkit2gtk-4.0-dev, libappindicator3-dev, librsvg2-dev, and patchelf. Stages companion binaries as CI does, then launches the app. Linux x64 only."
+        }
+      }
+    ],
+    "docs": "https://github.com/fzf54122/tandem/blob/master/README.md",
+    "release": "https://github.com/fzf54122/tandem/releases/tag/v0.1.2",
+    "preserve": [
+      "tsync",
+      "tsync-gui",
+      "turbosync-agent"
+    ],
+    "license": "https://github.com/fzf54122/tandem/blob/master/LICENSE"
   },
   "siskin": {
-    "slug": "siskin", "repo": "siskin", "defaultLanguage": "zh",
-    "zh": {"name": "Siskin", "kind": "Linux 终端", "summary": "安静专注的界面，真实运行你的 Shell。", "description": "以独立 PTY 运行登录 Shell，用真实 VT 解析与原生界面呈现终端。面向 Linux 图形桌面，需要 X11 或 Wayland 会话与可用的 Vulkan 驱动。", "features": ["支持全屏 TUI 与中文输入法", "会话管理、分屏与按需上下文抽屉", "主题、字体和 Shell 设置可保存；不提供 Windows / macOS 安装包"], "commandLabel": "安装 README 中的系统构建依赖后，从源码运行"},
-    "en": {"name": "Siskin", "kind": "Linux terminal", "summary": "A quiet workspace for a real shell.", "description": "Run a login shell in an independent PTY, with real VT parsing and a native interface. Siskin targets Linux graphical desktops and requires X11 or Wayland with a working Vulkan driver.", "features": ["Full-screen TUIs and Chinese input methods", "Session management, splits, and on-demand context drawers", "Saved theme, font, and shell settings; no Windows or macOS installers"], "commandLabel": "Install the system build dependencies listed in the README, then run from source"},
-    "command": "git clone https://github.com/fzf54122/siskin.git\ncd siskin\ncargo run --locked", "docs": "https://github.com/fzf54122/siskin/blob/master/README.md", "release": null,
-    "preserve": ["siskin", "pulse-ui"]
+    "slug": "siskin",
+    "repo": "siskin",
+    "defaultLanguage": "en",
+    "zh": {
+      "name": "Siskin",
+      "kind": "Linux 终端",
+      "summary": "熟悉的终端，更专注的空间。",
+      "description": "打开就是你的登录 Shell。Siskin 将终端会话、分屏与按需上下文抽屉放进原生 Linux 界面，让命令、全屏工具和中文输入各得其所。",
+      "features": [
+        "支持全屏 TUI 与中文输入法",
+        "会话管理、分屏与按需上下文抽屉",
+        "主题、字体和 Shell 设置即时生效并保存"
+      ],
+      "commandLabel": "准备好 Linux 图形环境与构建依赖后，从源码启动",
+      "operations": [
+        {
+          "id": "shell",
+          "title": "打开真实 Shell",
+          "body": "选择起始目录启动会话，也可直接启动全屏终端程序。",
+          "code": "siskin -d ~/code\nsiskin -e htop",
+          "note": "命令假定 siskin 已安装并加入 PATH，htop 需另行安装。每条命令分别启动窗口；-e 指定的程序退出后窗口关闭。"
+        },
+        {
+          "id": "navigate",
+          "title": "导航会话与历史",
+          "body": "用指令层找动作与会话，用回滚搜索找输出，再用快捷键切换会话。",
+          "code": "Ctrl+Shift+P   /   Ctrl+K\nCtrl+Shift+O\nCtrl+Shift+F\nCtrl+Tab   /   Ctrl+Shift+Tab",
+          "note": "指令层中 > 为动作、@ 为会话、/ 为回滚搜索、: 为设置。搜索时 Enter 跳到下一个匹配，Shift+Enter 回到上一个，Escape 关闭。"
+        },
+        {
+          "id": "context",
+          "title": "查看本地上下文",
+          "body": "查看只读变更，将选区收进当前分屏的栖木上下文夹，或查看正在运行的代理。",
+          "code": "Ctrl+Shift+E  变更\nCtrl+Shift+A  栖木\nCtrl+Shift+S  收集选区\nCtrl+Shift+I  代理",
+          "note": "变更来自 git status / git diff；代理抽屉仅在会话中运行已知代理命令行工具时可用。"
+        }
+      ]
+    },
+    "en": {
+      "name": "Siskin",
+      "kind": "Linux terminal",
+      "summary": "Your shell. Room to focus.",
+      "description": "Open straight into your login shell. Siskin brings sessions, splits, and on-demand context drawers to a native Linux interface, with room for full-screen tools and Chinese input methods.",
+      "features": [
+        "Full-screen TUIs and Chinese input methods",
+        "Session management, splits, and on-demand context drawers",
+        "Theme, font, and shell changes apply immediately and persist"
+      ],
+      "commandLabel": "Prepare a Linux graphical session and build dependencies, then run from source",
+      "operations": [
+        {
+          "id": "shell",
+          "title": "Open a real shell",
+          "body": "Start a session in a chosen directory or launch a full-screen terminal program directly.",
+          "code": "siskin -d ~/code\nsiskin -e htop",
+          "note": "These commands assume siskin is installed and on your PATH; install htop separately. Each launches a window. With -e, the window closes when the program exits."
+        },
+        {
+          "id": "navigate",
+          "title": "Navigate sessions and history",
+          "body": "Find actions and sessions in the command layer, search past output, and switch sessions from the keyboard.",
+          "code": "Ctrl+Shift+P   /   Ctrl+K\nCtrl+Shift+O\nCtrl+Shift+F\nCtrl+Tab   /   Ctrl+Shift+Tab",
+          "note": "The command layer uses > for actions, @ for sessions, / for scrollback, and : for settings. In search, Enter advances, Shift+Enter goes back, and Escape closes."
+        },
+        {
+          "id": "context",
+          "title": "Inspect local context",
+          "body": "Inspect read-only changes, collect a selection into the current pane’s Perch context folder, or check a running agent.",
+          "code": "Ctrl+Shift+E  Changes\nCtrl+Shift+A  Perch\nCtrl+Shift+S  Collect selection\nCtrl+Shift+I  Agent",
+          "note": "Changes reads git status / git diff. The Agent drawer is available only when a known agent CLI is running in the session."
+        }
+      ]
+    },
+    "command": "git clone https://github.com/fzf54122/siskin.git\ncd siskin\ncargo run --locked",
+    "setupMethods": [
+      {
+        "id": "source",
+        "label": {
+          "zh": "从源码启动",
+          "en": "Run from source"
+        },
+        "code": "git clone https://github.com/fzf54122/siskin.git\ncd siskin\ncargo run --locked",
+        "hint": {
+          "zh": "先安装 README 列出的系统构建依赖与 Rust/rustup；仓库固定 Rust 1.98.1，首次构建需联网。运行需要 Linux X11 或 Wayland 会话及可用的 Vulkan 驱动；Wayland 输入法依赖合成器支持。",
+          "en": "Install Rust/rustup and the system build dependencies in the README first. The repository pins Rust 1.98.1; the first build needs internet access. Requires Linux X11 or Wayland with a working Vulkan driver. Wayland input methods depend on compositor support."
+        }
+      },
+      {
+        "id": "installed",
+        "label": {
+          "zh": "已安装的程序",
+          "en": "Installed binary"
+        },
+        "code": "siskin",
+        "hint": {
+          "zh": "仅适用于已按 README 构建并安装本地 deb 包的机器。安装包只保证兼容构建机同代发行版；仍需 Linux 图形会话和 Vulkan 驱动，不提供 Windows 或 macOS 安装包。",
+          "en": "For machines where you have already built and installed the local deb package using the README. Packages target the same distribution generation as the build machine. Linux graphics and Vulkan are still required; no Windows or macOS installers are provided."
+        }
+      }
+    ],
+    "docs": "https://github.com/fzf54122/siskin/blob/master/README.md",
+    "preserve": [
+      "siskin",
+      "pulse-ui"
+    ],
+    "license": "https://github.com/fzf54122/siskin/blob/master/LICENSE"
   },
   "pulse": {
-    "slug": "pulse", "repo": "pulse", "defaultLanguage": "zh",
-    "zh": {"name": "Pulse", "kind": "原生系统资源监控器", "summary": "看见系统的节奏。", "description": "以原生界面展示 CPU、内存、网络、存储空间、进程与时间趋势，不使用 WebView。指标只在本机读取和展示，监控历史不写入磁盘。", "features": ["概览、进程列表、资源历史与设置", "查看指标趋势、平均值与峰值", "优先验证 Linux；macOS 和 Windows 尚未验证"], "commandLabel": "准备 Rust、README 中的系统依赖和图形桌面后，在仓库根目录运行"},
-    "en": {"name": "Pulse", "kind": "Native system resource monitor", "summary": "See the rhythm of your system.", "description": "A native interface for CPU, memory, network, storage capacity, processes, and time-based trends, without a WebView. Metrics stay on-device and monitoring history is not written to disk.", "features": ["Overview, process list, resource history, and settings", "Metric trends with averages and peaks", "Linux is the verified priority; macOS and Windows are unverified"], "commandLabel": "Prepare Rust, the documented system dependencies, and a graphical desktop, then run at the repository root"},
-    "command": "cargo run --release --locked", "docs": "https://github.com/fzf54122/pulse/blob/main/README.md", "release": "https://github.com/fzf54122/pulse/releases/tag/v0.1.1",
-    "preserve": ["resource-pulse", "pulse-ui", "io.github.fzf.Pulse"]
+    "slug": "pulse",
+    "repo": "pulse",
+    "defaultLanguage": "en",
+    "zh": {
+      "name": "Pulse",
+      "kind": "原生系统资源监控器",
+      "summary": "看清负载，掌握趋势。",
+      "description": "把 CPU、内存、网络、存储空间与进程放在一个原生界面里。Pulse 用时间趋势、平均值与峰值帮助你看清设备状态，指标只在本机读取和展示。",
+      "features": [
+        "概览、进程列表、资源历史与设置",
+        "按名称、CPU 或内存排序，点击查看进程详情",
+        "暂停与恢复采样；最多保留本次运行的 300 个历史点"
+      ],
+      "commandLabel": "准备好 Rust、系统构建依赖与图形桌面后，从源码启动",
+      "operations": [
+        {
+          "id": "overview",
+          "title": "查看本机资源",
+          "body": "在图形桌面启动 Pulse，通过概览查看 CPU、内存、网络和存储容量。",
+          "code": "cargo run --release --locked",
+          "note": "在仓库根目录运行。存储卡片显示容量而非磁盘读写速度；GPU 与温度指标尚未提供。"
+        },
+        {
+          "id": "processes",
+          "title": "查看进程详情",
+          "body": "按名称、CPU 或内存排序，点击进程行查看详情，用分页浏览更多进程。",
+          "code": "进程 → 排序列 → 进程行",
+          "note": "Escape 关闭详情。Pulse 只读进程信息，不结束系统进程。"
+        },
+        {
+          "id": "history",
+          "title": "回看资源变化",
+          "body": "点击资源卡片打开对应历史，切换指标与时间范围，查看平均值与峰值。",
+          "code": "概览 → 资源卡片 → 历史\n空格：暂停或继续采样",
+          "note": "历史最多保留本次运行的 300 个采样点，不写入磁盘。暂停区间显示为缺口，统计值来自实际采样。"
+        }
+      ]
+    },
+    "en": {
+      "name": "Pulse",
+      "kind": "Native system resource monitor",
+      "summary": "See load. Follow trends.",
+      "description": "Bring CPU, memory, network, storage capacity, and processes into one native view. Follow time-based trends, averages, and peaks to understand your machine, with metrics read and displayed only on-device.",
+      "features": [
+        "Overview, process list, resource history, and settings",
+        "Sort by name, CPU, or memory and inspect process details",
+        "Pause sampling; keep up to 300 history points for this run"
+      ],
+      "commandLabel": "Prepare Rust, system build dependencies, and a graphical desktop, then launch from source",
+      "operations": [
+        {
+          "id": "overview",
+          "title": "Read local resource usage",
+          "body": "Launch Pulse on a graphical desktop and open Overview for CPU, memory, network, and storage capacity.",
+          "code": "cargo run --release --locked",
+          "note": "Run at the repository root. Storage cards show capacity, not disk I/O throughput; GPU and temperature metrics are not available."
+        },
+        {
+          "id": "processes",
+          "title": "Inspect a process",
+          "body": "Sort by name, CPU, or memory, click a row for details, and page through the list to see more processes.",
+          "code": "Processes → sort column → process row",
+          "note": "Escape closes details. Pulse reads process information; it does not terminate system processes."
+        },
+        {
+          "id": "history",
+          "title": "Follow resource trends",
+          "body": "Click a resource card to open its history. Choose a metric and time range to see averages and peaks.",
+          "code": "Overview → resource card → history\nSpace: pause / resume sampling",
+          "note": "History keeps up to 300 samples for this run and is not saved to disk. Paused intervals remain gaps; statistics reflect actual samples."
+        }
+      ]
+    },
+    "command": "git clone https://github.com/fzf54122/pulse.git\ncd pulse\ncargo run --release --locked",
+    "setupMethods": [
+      {
+        "id": "source",
+        "label": {
+          "zh": "从源码启动",
+          "en": "Run from source"
+        },
+        "code": "git clone https://github.com/fzf54122/pulse.git\ncd pulse\ncargo run --release --locked",
+        "hint": {
+          "zh": "先安装 Rust/rustup 与 README 列出的系统构建依赖。仓库固定 Rust 1.98.1，首次构建需联网。Linux 运行需要 X11 或 Wayland 会话和兼容的 Vulkan 驱动；macOS 与 Windows 尚未验证。",
+          "en": "Install Rust/rustup and the system build dependencies in the README first. The repository pins Rust 1.98.1; the first build needs internet access. Linux requires X11 or Wayland and a compatible Vulkan driver. macOS and Windows are unverified."
+        }
+      }
+    ],
+    "docs": "https://github.com/fzf54122/pulse/blob/main/README.md",
+    "release": "https://github.com/fzf54122/pulse/releases/tag/v0.1.1",
+    "preserve": [
+      "resource-pulse",
+      "pulse-ui",
+      "io.github.fzf.Pulse"
+    ],
+    "license": "https://github.com/fzf54122/pulse/blob/main/LICENSE"
   },
   "folio": {
-    "slug": "folio", "repo": "folio", "defaultLanguage": "zh",
-    "zh": {"name": "Folio", "kind": "桌面启动项管理器", "summary": "把 Linux 桌面启动项整理清楚。", "description": "面向 Deepin / Linux 的 .desktop 文件图形化管理工具，可扫描多个目录、编辑和新建启动项，并在删除前自动备份。", "features": ["按 XDG 规则扫描并标注启动项覆盖关系", "表单编辑与源码视图保留未编辑字段", "系统文件只读，新建启动项写入用户目录"], "commandLabel": "在仓库根目录安装依赖并启动开发模式；deb 安装见发布页"},
-    "en": {"name": "Folio", "kind": "Desktop entry manager", "summary": "Bring order to Linux desktop entries.", "description": "A graphical .desktop file manager for Deepin and Linux. Scan multiple directories, edit and create launchers, and automatically back up entries before deletion.", "features": ["XDG-aware scanning with override relationships", "Form and source editing preserve untouched fields", "System files stay read-only; new entries go to the user directory"], "commandLabel": "Install dependencies at the repository root and start development mode; see releases for deb installation"},
-    "command": "npm install\nnpm run dev", "docs": "https://github.com/fzf54122/folio/blob/main/README.md", "release": "https://github.com/fzf54122/folio/releases/tag/v0.2.0",
-    "preserve": ["deepin-desktop-manager", "desktop-manager"]
+    "slug": "folio",
+    "repo": "folio",
+    "defaultLanguage": "en",
+    "zh": {
+      "name": "Folio",
+      "kind": "桌面应用启动器管理",
+      "summary": "理清应用入口，轻松整理桌面。",
+      "description": "集中管理 Linux .desktop 应用启动器。查看文件来源和覆盖关系，编辑常用字段或源码，创建新入口，并在删除前自动备份。",
+      "features": [
+        "扫描用户、系统与 Flatpak 目录，标注同名覆盖",
+        "表单保存保留未编辑字段、本地化名称与动作",
+        "系统项复制到用户目录编辑，无需提权"
+      ],
+      "commandLabel": "从源码启动，或安装发布页的 Linux deb 包",
+      "operations": [
+        {
+          "id": "scan",
+          "title": "找出应用入口的来源",
+          "body": "扫描用户、系统与 Flatpak 导出目录，查看同名启动器由哪个目录中的文件生效。",
+          "code": "~/.local/share/applications\n/usr/share/applications",
+          "note": "以上是扫描路径示例，不是命令。用户目录中的同名文件优先于系统文件。"
+        },
+        {
+          "id": "edit",
+          "title": "无需提权编辑",
+          "body": "用表单修改名称、命令和图标，或直接编辑源码。系统项先复制到用户目录再修改。",
+          "code": "选择系统项 → 复制到用户目录 → 编辑 → 保存",
+          "note": "表单保存保留未编辑的本地化 Name 和 Desktop Actions；不会直接修改 /usr/share 下的文件。"
+        },
+        {
+          "id": "manage",
+          "title": "新建入口，留好备份",
+          "body": "通过模板向导创建启动器，写入用户应用目录。删除已有条目前，自动保存备份。",
+          "code": "~/.local/share/applications\n~/.local/share/desktop-manager/backup/",
+          "note": "第一个路径存放新建启动器，第二个存放备份。删除前请核对所选文件；移除用户覆盖项后，系统原项可能重新生效。"
+        }
+      ]
+    },
+    "en": {
+      "name": "Folio",
+      "kind": "Desktop entry manager",
+      "summary": "Bring order to app launchers.",
+      "description": "Manage Linux .desktop app launchers in one place. See where entries come from and which files take precedence, edit fields or source, create new launchers, and back up entries before deletion.",
+      "features": [
+        "Scan user, system, and Flatpak directories with override markers",
+        "Form saves preserve untouched fields, localized names, and actions",
+        "Edit system entries through user copies, without elevated privileges"
+      ],
+      "commandLabel": "Run from source or install the Linux deb package from releases",
+      "operations": [
+        {
+          "id": "scan",
+          "title": "Find where launchers come from",
+          "body": "Scan user, system, and Flatpak export directories to see which copy takes precedence when filenames match.",
+          "code": "~/.local/share/applications\n/usr/share/applications",
+          "note": "These are sample scan paths, not commands. A matching file in the user directory takes precedence over the system copy."
+        },
+        {
+          "id": "edit",
+          "title": "Edit without elevating privileges",
+          "body": "Change names, commands, and icons in the form, or edit the source directly. Copy system entries to your user directory before editing.",
+          "code": "Select system entry → copy to user directory → edit → save",
+          "note": "Form saves preserve untouched localized Name values and Desktop Actions. Files under /usr/share are not edited directly."
+        },
+        {
+          "id": "manage",
+          "title": "Create launchers, keep backups",
+          "body": "Use the template wizard to create launchers in your user applications directory. Existing entries are backed up before deletion.",
+          "code": "~/.local/share/applications\n~/.local/share/desktop-manager/backup/",
+          "note": "The first path holds new launchers; the second holds backups. Check the selected file before deletion. Removing a user override may reveal the original system entry again."
+        }
+      ]
+    },
+    "command": "git clone https://github.com/fzf54122/folio.git\ncd folio\nnpm install\nnpm run dev",
+    "setupMethods": [
+      {
+        "id": "source",
+        "label": {
+          "zh": "从源码启动",
+          "en": "Run from source"
+        },
+        "code": "git clone https://github.com/fzf54122/folio.git\ncd folio\nnpm install\nnpm run dev",
+        "hint": {
+          "zh": "需要 Node.js、npm 与 Linux 图形桌面；运行时依赖 libnotify4。此方式启动开发模式，不安装系统包。",
+          "en": "Requires Node.js, npm, and a Linux graphical desktop, with libnotify4 available at runtime. Starts development mode without installing a system package."
+        }
+      },
+      {
+        "id": "deb",
+        "label": {
+          "zh": "安装发布包",
+          "en": "Install the release"
+        },
+        "code": "sudo dpkg -i ./deepin-desktop-manager_0.2.0_amd64.deb",
+        "hint": {
+          "zh": "先从发布页下载 v0.2.0 的 amd64 deb 包，再在下载目录执行。适用于兼容的 Debian 系 Linux x64；若提示缺少依赖，按 README 执行 sudo apt-get install -f。安装后从应用菜单启动。",
+          "en": "Download the v0.2.0 amd64 deb from the release page, then run in its download directory. For compatible Debian-based Linux x64 systems. If dependencies are missing, follow the README with sudo apt-get install -f. Launch from the applications menu after installation."
+        }
+      }
+    ],
+    "docs": "https://github.com/fzf54122/folio/blob/main/README.md",
+    "release": "https://github.com/fzf54122/folio/releases/tag/v0.2.0",
+    "preserve": [
+      "deepin-desktop-manager",
+      "desktop-manager"
+    ],
+    "license": "https://github.com/fzf54122/folio/blob/main/LICENSE"
   },
   "keel": {
-    "slug": "keel", "repo": "keel", "defaultLanguage": "zh",
-    "zh": {"name": "Keel", "kind": "FastAPI 应用脚手架", "summary": "先立龙骨，再长业务。", "description": "通过 Copier 生成 FastAPI 后端项目，提供 ViewSet、SQLAlchemy 异步数据层、JWT、RBAC、审计与示例接口。底层 CRUD 能力来自 fast_generic_api。", "features": ["生成项目名、表前缀、随机密钥与 .env", "JWT、角色权限与审计能力", "可选保留 Demo 和 Celery，支持后续 Copier 更新"], "commandLabel": "生成项目，再安装开发依赖并启动；--trust 允许执行模板生成脚本"},
-    "en": {"name": "Keel", "kind": "FastAPI application scaffold", "summary": "Structure first. Business logic next.", "description": "Generate a FastAPI backend with Copier, including ViewSets, async SQLAlchemy, JWT, RBAC, auditing, and example endpoints. The underlying CRUD engine is fast_generic_api.", "features": ["Generate project identity, table prefix, random secrets, and .env", "JWT authentication, role permissions, and auditing", "Optional demo and Celery components, with Copier updates"], "commandLabel": "Generate a project, install development dependencies, and start it; --trust permits template generation scripts"},
-    "command": "uvx --from copier copier copy --trust gh:fzf54122/keel my-api\ncd my-api\nuv sync --group dev\nmake run-reload", "docs": "https://github.com/fzf54122/keel/blob/main/README.md", "release": null,
-    "preserve": ["keel", "fast_generic_api", "KeelResponse", "KeelService", "KeelViewSet", "KeelModel"]
+    "slug": "keel",
+    "repo": "keel",
+    "defaultLanguage": "en",
+    "zh": {
+      "name": "Keel",
+      "kind": "FastAPI 应用脚手架",
+      "summary": "骨架先就位，业务接着长。",
+      "description": "用 Copier 生成分层清晰的 FastAPI 项目。异步数据层、登录、角色权限和审计已就位，你从业务模块开始，而不是反复搭建基础设施。",
+      "features": [
+        "生成项目名、表前缀、随机密钥与 .env",
+        "JWT、角色权限与审计能力",
+        "示例模块与 Celery 按需保留，支持 Copier 更新"
+      ],
+      "commandLabel": "生成项目并启动开发服务器",
+      "operations": [
+        {
+          "id": "scaffold",
+          "title": "生成后端骨架",
+          "body": "通过 Copier 创建项目，安装依赖并启动开发服务器。",
+          "code": "uvx --from copier copier copy --trust --data use_postgres=false gh:fzf54122/keel my-api\ncd my-api\nuv sync --group dev\nmake run-reload",
+          "note": "需要 Python 3.11+、uv 和 make。此示例使用 SQLite；--trust 允许执行模板脚本，请先审阅代码。"
+        },
+        {
+          "id": "module",
+          "title": "按领域扩展模块",
+          "body": "在生成的项目中创建模块，再编写 API、模型、序列化器与服务。",
+          "code": "make module name=order",
+          "note": "在 application/apis.py 汇总路由，在 application/models/__init__.py 注册模型；业务逻辑放在领域模块中。"
+        },
+        {
+          "id": "migrate",
+          "title": "准备数据库迁移",
+          "body": "生产前禁用自动建表，使用明确的数据库迁移。",
+          "code": "make revision m=\"init\"\nmake migrate",
+          "note": "设置 DEBUG=false 与 AUTO_CREATE_TABLES=false，修改默认管理员密码和 SECRET_KEY，并配置目标数据库的 DATABASE_URL。"
+        }
+      ]
+    },
+    "en": {
+      "name": "Keel",
+      "kind": "FastAPI application scaffold",
+      "summary": "Start with structure. Build your business.",
+      "description": "Generate a layered FastAPI project with Copier. Async data access, authentication, role permissions, and auditing are in place, so you can start with domain modules instead of rebuilding the foundations.",
+      "features": [
+        "Generate project identity, table prefix, random secrets, and .env",
+        "JWT authentication, role permissions, and auditing",
+        "Optional demo and Celery components, with Copier updates"
+      ],
+      "commandLabel": "Generate a project and start the development server",
+      "operations": [
+        {
+          "id": "scaffold",
+          "title": "Generate a backend foundation",
+          "body": "Create a project with Copier, install its dependencies, and start the development server.",
+          "code": "uvx --from copier copier copy --trust --data use_postgres=false gh:fzf54122/keel my-api\ncd my-api\nuv sync --group dev\nmake run-reload",
+          "note": "Requires Python 3.11+, uv, and make. This example selects SQLite. Review the template first: --trust permits its scripts to run."
+        },
+        {
+          "id": "module",
+          "title": "Grow by domain module",
+          "body": "Generate a module in the created project, then add its APIs, models, serializers, and services.",
+          "code": "make module name=order",
+          "note": "Aggregate routes in application/apis.py and register models in application/models/__init__.py. Keep business logic in domain modules."
+        },
+        {
+          "id": "migrate",
+          "title": "Prepare database migrations",
+          "body": "Before production, disable automatic table creation and apply explicit migrations.",
+          "code": "make revision m=\"init\"\nmake migrate",
+          "note": "Set DEBUG=false and AUTO_CREATE_TABLES=false, change the default admin password and SECRET_KEY, and configure DATABASE_URL for your target database."
+        }
+      ]
+    },
+    "command": "uvx --from copier copier copy --trust --data use_postgres=false gh:fzf54122/keel my-api\ncd my-api\nuv sync --group dev\nmake run-reload",
+    "setupMethods": [
+      {
+        "id": "copier",
+        "label": {
+          "zh": "生成项目",
+          "en": "Generate a project"
+        },
+        "code": "uvx --from copier copier copy --trust --data use_postgres=false gh:fzf54122/keel my-api\ncd my-api\nuv sync --group dev\nmake run-reload",
+        "hint": {
+          "zh": "需要 Python 3.11+、uv 和 make。此示例使用 SQLite；--trust 允许执行模板脚本。启动后访问 http://127.0.0.1:8000/docs。",
+          "en": "Requires Python 3.11+, uv, and make. This example selects SQLite; --trust permits template scripts. Open http://127.0.0.1:8000/docs after startup."
+        }
+      }
+    ],
+    "docs": "https://github.com/fzf54122/keel/blob/main/README.md",
+    "preserve": [
+      "keel",
+      "fast_generic_api",
+      "KeelResponse",
+      "KeelService",
+      "KeelViewSet",
+      "KeelModel"
+    ],
+    "license": "https://github.com/fzf54122/keel/blob/main/LICENSE"
   },
   "facet": {
-    "slug": "facet", "repo": "facet", "defaultLanguage": "zh",
-    "zh": {"name": "Facet", "kind": "FastAPI 通用 API 库", "summary": "用可组合的组件构建 API。", "description": "为 FastAPI 提供类似 DRF 的 CRUD 混入类、通用视图、路由、过滤、分页与权限能力。默认使用 Tortoise ORM，可选 SQLAlchemy 2.x async 后端。", "features": ["CRUD 与批量操作、自动路由和自定义 action", "过滤、搜索、排序与分页", "PyPI 包为 fast-generic-api，导入模块为 fast_generic_api；需要 Python 3.11+"], "commandLabel": "安装现有 PyPI 包，保留原包名"},
-    "en": {"name": "Facet", "kind": "Generic API library for FastAPI", "summary": "Composable building blocks for API work.", "description": "DRF-style CRUD mixins, generic views, routing, filtering, pagination, and permissions for FastAPI. Tortoise ORM is the default, with an optional SQLAlchemy 2.x async backend.", "features": ["CRUD and batch operations, automatic routing, and custom actions", "Filtering, search, ordering, and pagination", "PyPI package fast-generic-api; import module fast_generic_api; Python 3.11+"], "commandLabel": "Install the existing PyPI package under its unchanged name"},
-    "command": "pip install fast-generic-api==1.0.1", "docs": "https://github.com/fzf54122/facet/blob/main/README.md", "release": null, "tag": "https://github.com/fzf54122/facet/tree/v1.0.1",
-    "preserve": ["fast-generic-api", "fast_generic_api"]
+    "slug": "facet",
+    "repo": "facet",
+    "defaultLanguage": "en",
+    "zh": {
+      "name": "Facet",
+      "kind": "FastAPI 通用 API 库",
+      "summary": "组合 API，少写重复代码。",
+      "description": "用 DRF 风格的混入类和通用视图组合 FastAPI 接口。把路由、过滤、分页和权限交给库，按需选择默认的 Tortoise ORM 或 SQLAlchemy 异步后端。",
+      "features": [
+        "CRUD 与批量操作、自动路由和自定义 action",
+        "过滤、搜索、排序与分页",
+        "PyPI 包为 fast-generic-api，导入模块为 fast_generic_api；需要 Python 3.11+"
+      ],
+      "commandLabel": "安装 1.0.1 发布版",
+      "operations": [
+        {
+          "id": "example",
+          "title": "运行 API 示例",
+          "body": "克隆源码并安装依赖，探索 Item 与 Note 两种资源的接口。",
+          "code": "git clone https://github.com/fzf54122/facet.git\ncd facet\npip install -e \".[test]\"\ncd fast_generic_api/example\npython main.py",
+          "note": "需要 Python 3.11+。启动后打开 http://127.0.0.1:8000/docs；示例在本地创建 SQLite 数据库。"
+        },
+        {
+          "id": "query",
+          "title": "过滤并分页查询资源",
+          "body": "文档中的 UserViewSet 通过配置字段启用过滤、排序、搜索及 limit-offset 分页。",
+          "code": "GET /api/users/?search=alice&ordering=-created_at&limit=20&offset=0",
+          "note": "对应 README 中的 UserViewSet；需配置 search_fields、ordering_fields 与分页类。源码示例使用 /api/items/，而非 /api/users/。"
+        },
+        {
+          "id": "batch",
+          "title": "批量写入资源",
+          "body": "组合 CreateManyMixin、UpdateManyMixin 或 DestroyManyMixin，提供对应的 /batch/ 操作。",
+          "code": "POST /api/users/batch/\nContent-Type: application/json\n\n{\"items\":[{\"username\":\"alice\",\"email\":\"alice@example.com\"}]}",
+          "note": "对应 README 中的 UserViewSet。用 serializer_create_class 定义输入字段，用 batch_max_size 限制单次批量大小。"
+        }
+      ]
+    },
+    "en": {
+      "name": "Facet",
+      "kind": "Generic API library for FastAPI",
+      "summary": "Compose APIs. Skip repetition.",
+      "description": "Compose FastAPI endpoints with DRF-style mixins and generic views. Reuse routing, filtering, pagination, and permissions, with Tortoise ORM by default or an optional async SQLAlchemy backend.",
+      "features": [
+        "CRUD and batch operations, automatic routing, and custom actions",
+        "Filtering, search, ordering, and pagination",
+        "PyPI package fast-generic-api; import module fast_generic_api; Python 3.11+"
+      ],
+      "commandLabel": "Install the 1.0.1 release",
+      "operations": [
+        {
+          "id": "example",
+          "title": "Explore the running API example",
+          "body": "Clone the source, install dependencies, and explore endpoints for both Item and Note resources.",
+          "code": "git clone https://github.com/fzf54122/facet.git\ncd facet\npip install -e \".[test]\"\ncd fast_generic_api/example\npython main.py",
+          "note": "Requires Python 3.11+. Open http://127.0.0.1:8000/docs after startup. The example creates a local SQLite database."
+        },
+        {
+          "id": "query",
+          "title": "Filter and page a resource",
+          "body": "The documented UserViewSet enables filtering, ordering, search, and limit-offset pagination through its configured fields.",
+          "code": "GET /api/users/?search=alice&ordering=-created_at&limit=20&offset=0",
+          "note": "For the README’s UserViewSet: configure search_fields, ordering_fields, and a pagination class. The source example uses /api/items/, not /api/users/."
+        },
+        {
+          "id": "batch",
+          "title": "Write a batch in one request",
+          "body": "Add CreateManyMixin, UpdateManyMixin, or DestroyManyMixin to expose the corresponding /batch/ operation.",
+          "code": "POST /api/users/batch/\nContent-Type: application/json\n\n{\"items\":[{\"username\":\"alice\",\"email\":\"alice@example.com\"}]}",
+          "note": "For the README’s UserViewSet. Define input fields with serializer_create_class and limit each batch with batch_max_size."
+        }
+      ]
+    },
+    "command": "pip install fast-generic-api==1.0.1",
+    "setupMethods": [
+      {
+        "id": "pip",
+        "label": {
+          "zh": "默认安装",
+          "en": "Default install"
+        },
+        "code": "pip install fast-generic-api==1.0.1",
+        "hint": {
+          "zh": "需要 Python 3.11+。默认包含 Tortoise ORM；在代码中导入 fast_generic_api。",
+          "en": "Requires Python 3.11+. Includes Tortoise ORM by default; import fast_generic_api in your code."
+        }
+      },
+      {
+        "id": "sqlalchemy",
+        "label": {
+          "zh": "SQLAlchemy 可选依赖",
+          "en": "SQLAlchemy extra"
+        },
+        "code": "pip install \"fast-generic-api[sqlalchemy]==1.0.1\"",
+        "hint": {
+          "zh": "添加 SQLAlchemy 异步依赖与 aiosqlite；需在应用中配置 SQLAlchemy 后端。",
+          "en": "Adds async SQLAlchemy dependencies and aiosqlite. Configure the SQLAlchemy backend in your application."
+        }
+      }
+    ],
+    "docs": "https://github.com/fzf54122/facet/blob/main/README.md",
+    "tag": "https://github.com/fzf54122/facet/tree/v1.0.1",
+    "preserve": [
+      "fast-generic-api",
+      "fast_generic_api"
+    ],
+    "license": "https://github.com/fzf54122/facet/blob/main/LICENSE"
   },
   "lilt": {
-    "slug": "lilt", "repo": "lilt", "defaultLanguage": "zh",
-    "zh": {"name": "Lilt", "kind": "Python 终端界面工具库", "summary": "让终端输出更清晰、更有表现力。", "description": "基于 Rich 的 Python 工具集合，通过 RichToolbox 使用日志、进度条、表格、仪表盘等能力。它是供应用调用的库，不是独立的 lilt 命令。", "features": ["彩色日志与日志轮转", "进度条、表格、加载动画与仪表盘", "保留 rich_utils 导入路径；需要 Python 3.12+"], "commandLabel": "克隆源码并以可编辑模式安装"},
-    "en": {"name": "Lilt", "kind": "Python terminal UI utilities", "summary": "More clarity and expression in the terminal.", "description": "A collection of Rich-based Python utilities accessed through RichToolbox, including logs, progress bars, tables, and dashboards. It is an application library, not a standalone lilt command.", "features": ["Colorful logging and log rotation", "Progress bars, tables, spinners, and dashboards", "Unchanged rich_utils imports; Python 3.12+"], "commandLabel": "Clone the source and install in editable mode"},
-    "command": "git clone https://github.com/fzf54122/lilt.git\ncd lilt\npip install -e .", "docs": "https://github.com/fzf54122/lilt/blob/master/README.md", "release": null,
-    "preserve": ["rich_utils", "RichToolbox"]
+    "slug": "lilt",
+    "repo": "lilt",
+    "defaultLanguage": "en",
+    "zh": {
+      "name": "Lilt",
+      "kind": "Python 终端界面工具库",
+      "summary": "终端输出，清晰有章法。",
+      "description": "通过统一的 RichToolbox 入口，为 Python 应用加入分级日志、表格和仪表盘。基于 Rich 渲染，让终端信息更容易阅读。",
+      "features": [
+        "彩色日志与日志轮转",
+        "进度条、表格、加载动画与仪表盘",
+        "作为库导入 rich_utils 使用；需要 Python 3.12+"
+      ],
+      "commandLabel": "克隆源码并以可编辑模式安装",
+      "operations": [
+        {
+          "id": "logs",
+          "title": "配置日志级别",
+          "body": "通过日志配置选择级别，再创建日志工具输出消息。",
+          "code": "from rich_utils import RichToolbox\nfrom rich_utils.config import RichConfig\n\nconfig = RichConfig()\nconfig.get_logger_config()['level'] = 'warning'\nlogger = RichToolbox('log', config)\nlogger.handle('请检查跳过的行')",
+          "note": "当前日志处理器使用配置中的 level，而非每次 handle 调用传入的级别。"
+        },
+        {
+          "id": "table",
+          "title": "展示结构化记录",
+          "body": "创建表格工具并传入列标题与数据行。",
+          "code": "from rich_utils import RichToolbox\n\ntable = RichToolbox('table')\ntable.handle(headers=['姓名', '角色'],\n             rows=[['小林', '工程师'], ['小陈', '设计师']])",
+          "note": "headers 定义列标题，rows 提供字符串数据行。"
+        },
+        {
+          "id": "progress",
+          "title": "预览进度条渲染",
+          "body": "用一次调用查看进度组件的自动递增显示。",
+          "code": "from rich_utils import RichToolbox\n\nprogress = RichToolbox('progress')\nprogress.handle(total=10, interval=0.1)",
+          "note": "当前处理器会阻塞并按固定步长自动推进，不追踪外部任务的实际完成量。"
+        }
+      ]
+    },
+    "en": {
+      "name": "Lilt",
+      "kind": "Python terminal UI utilities",
+      "summary": "Clearer output. More character.",
+      "description": "Add leveled logs, tables, and dashboards to Python applications through one RichToolbox entry point. Rich-powered rendering makes terminal information easier to read.",
+      "features": [
+        "Colorful logging and log rotation",
+        "Progress bars, tables, spinners, and dashboards",
+        "Import as rich_utils; requires Python 3.12+"
+      ],
+      "commandLabel": "Clone the source and install in editable mode",
+      "operations": [
+        {
+          "id": "logs",
+          "title": "Configure log severity",
+          "body": "Choose a severity in the logger configuration, then create the handler and write a message.",
+          "code": "from rich_utils import RichToolbox\nfrom rich_utils.config import RichConfig\n\nconfig = RichConfig()\nconfig.get_logger_config()['level'] = 'warning'\nlogger = RichToolbox('log', config)\nlogger.handle('Review skipped rows')",
+          "note": "The current handler uses the configured level, not a level passed to each handle call."
+        },
+        {
+          "id": "table",
+          "title": "Show structured records",
+          "body": "Create a table handler and provide column headers and rows.",
+          "code": "from rich_utils import RichToolbox\n\ntable = RichToolbox('table')\ntable.handle(headers=['Name', 'Role'],\n             rows=[['Alice', 'Engineer'], ['Bob', 'Designer']])",
+          "note": "Use headers for column titles and rows for string-valued records."
+        },
+        {
+          "id": "progress",
+          "title": "Preview progress rendering",
+          "body": "See the progress component advance automatically with a single call.",
+          "code": "from rich_utils import RichToolbox\n\nprogress = RichToolbox('progress')\nprogress.handle(total=10, interval=0.1)",
+          "note": "The current handler blocks and advances in fixed steps; it does not track completion of external work."
+        }
+      ]
+    },
+    "command": "git clone https://github.com/fzf54122/lilt.git\ncd lilt\npip install -e .",
+    "setupMethods": [
+      {
+        "id": "source",
+        "label": {
+          "zh": "源码安装",
+          "en": "Install from source"
+        },
+        "code": "git clone https://github.com/fzf54122/lilt.git\ncd lilt\npip install -e .",
+        "hint": {
+          "zh": "使用 Python 3.12+ 环境。安装后通过 rich_utils 导入；没有独立的 lilt 命令。",
+          "en": "Use a Python 3.12+ environment. Import rich_utils after installation; there is no standalone lilt command."
+        }
+      }
+    ],
+    "docs": "https://github.com/fzf54122/lilt/blob/master/README.md",
+    "preserve": [
+      "rich_utils",
+      "RichToolbox"
+    ]
   },
   "echo": {
-    "slug": "echo", "repo": "echo", "defaultLanguage": "zh",
-    "zh": {"name": "Echo", "kind": "TCP 客户端与服务器示例", "summary": "发送一段数据，看见 TCP 往返。", "description": "用 Rust 编写的 TCP 客户端与服务器命令行示例。服务器监听连接并返回带标识的响应，客户端发送 payload 后读取回显。", "features": ["默认监听 127.0.0.1:8080，可指定主机与端口", "客户端支持指定目标 IP、端口与 payload", "使用 Tokio 异步运行时；通过 Cargo 从源码运行"], "commandLabel": "安装 Rust 与 Cargo 后克隆源码并启动服务器；客户端需另开终端"},
-    "en": {"name": "Echo", "kind": "TCP client and server example", "summary": "Send a payload. See the TCP round trip.", "description": "A Rust command-line TCP client/server example. The server listens for connections and returns an identified response; the client sends a payload and reads the echo.", "features": ["Defaults to 127.0.0.1:8080, with configurable host and port", "Client accepts target IP, port, and payload", "Tokio async runtime; run from source with Cargo"], "commandLabel": "Install Rust and Cargo, clone the source, and start the server; run the client in another terminal"},
-    "command": "git clone https://github.com/fzf54122/echo.git\ncd echo\ncargo run -- server", "clientCommand": "cargo run -- client --ip 127.0.0.1 --port 8080 --payload \"Hello World\"", "docs": "https://github.com/fzf54122/echo/blob/main/README.md", "release": null,
-    "preserve": ["server", "client", "--host", "--ip", "--port", "--payload"]
+    "slug": "echo",
+    "repo": "echo",
+    "defaultLanguage": "en",
+    "zh": {
+      "name": "Echo",
+      "kind": "TCP 客户端与服务器示例",
+      "summary": "发出消息，看见 TCP 往返。",
+      "description": "用两个终端走通一次 TCP 请求与响应。启动 Rust 异步服务器，再由客户端发送消息、读取带服务器标识的回显。",
+      "features": [
+        "默认监听 127.0.0.1:8080，可指定主机与端口",
+        "客户端可指定目标 IP、端口与消息内容",
+        "使用 Tokio 异步运行时；通过 Cargo 从源码运行"
+      ],
+      "commandLabel": "启动服务器，再连接客户端",
+      "operations": [
+        {
+          "id": "listen",
+          "title": "启动本机监听",
+          "body": "在源码仓库中打开终端启动服务器，并保持运行。",
+          "code": "cargo run -- server",
+          "note": "默认监听 127.0.0.1:8080；保持此终端运行，另开终端连接。"
+        },
+        {
+          "id": "send",
+          "title": "发送消息并读取回复",
+          "body": "连接已运行的本机监听器，发送指定消息。",
+          "code": "cargo run -- client --host 127.0.0.1 --port 8080 --payload \"你好，服务器\"",
+          "note": "在第二个终端进入同一源码目录运行；客户端会发送消息并读取服务器响应。"
+        },
+        {
+          "id": "address",
+          "title": "选择监听地址",
+          "body": "需要非本机连接时，可指定服务器绑定的主机与端口。",
+          "code": "cargo run -- server --host 0.0.0.0 --port 9000",
+          "note": "此命令替代默认监听。0.0.0.0 绑定所有 IPv4 接口；检查防火墙后，让客户端连接服务器可访问的 IP 与 9000 端口。"
+        }
+      ]
+    },
+    "en": {
+      "name": "Echo",
+      "kind": "TCP client and server example",
+      "summary": "Send a message. See it return.",
+      "description": "Follow a TCP round trip across two terminals. Start the async Rust server, send a message from the client, and read an echoed reply marked by the server.",
+      "features": [
+        "Defaults to 127.0.0.1:8080, with configurable host and port",
+        "Client accepts target IP, port, and payload",
+        "Tokio async runtime; run from source with Cargo"
+      ],
+      "commandLabel": "Start the server, then connect a client",
+      "operations": [
+        {
+          "id": "listen",
+          "title": "Start a local listener",
+          "body": "From the source checkout, start the server in a terminal and keep it running.",
+          "code": "cargo run -- server",
+          "note": "Listens on 127.0.0.1:8080 by default. Keep this terminal running and connect from a second terminal."
+        },
+        {
+          "id": "send",
+          "title": "Send a payload and read the reply",
+          "body": "Connect a client to the running local listener and send a chosen message.",
+          "code": "cargo run -- client --host 127.0.0.1 --port 8080 --payload \"Hello World\"",
+          "note": "Run from the same source checkout in a second terminal. The client sends the payload and reads the server response."
+        },
+        {
+          "id": "address",
+          "title": "Choose a different listen address",
+          "body": "Bind the server to a chosen host and port when a local-only listener is not sufficient.",
+          "code": "cargo run -- server --host 0.0.0.0 --port 9000",
+          "note": "Use instead of the default listener. 0.0.0.0 binds all IPv4 interfaces; check your firewall, then connect clients to the server’s reachable IP on port 9000."
+        }
+      ]
+    },
+    "command": "git clone https://github.com/fzf54122/echo.git\ncd echo\ncargo run -- server",
+    "clientCommand": "cargo run -- client --host 127.0.0.1 --port 8080 --payload \"Hello World\"",
+    "setupMethods": [
+      {
+        "id": "server",
+        "label": {
+          "zh": "终端一：服务器",
+          "en": "Terminal 1: server"
+        },
+        "code": "git clone https://github.com/fzf54122/echo.git\ncd echo\ncargo run -- server",
+        "hint": {
+          "zh": "需要 Rust 与 Cargo。默认监听 127.0.0.1:8080；保持此终端运行。",
+          "en": "Requires Rust and Cargo. Listens on 127.0.0.1:8080 by default; leave this terminal running."
+        }
+      },
+      {
+        "id": "client",
+        "label": {
+          "zh": "终端二：客户端",
+          "en": "Terminal 2: client"
+        },
+        "code": "cargo run -- client --host 127.0.0.1 --port 8080 --payload \"Hello World\"",
+        "hint": {
+          "zh": "在另一个终端进入刚克隆的 echo 目录，确认服务器正在运行后执行。",
+          "en": "In another terminal, enter the existing echo checkout and run this while the server is listening."
+        }
+      }
+    ],
+    "docs": "https://github.com/fzf54122/echo/blob/main/README.md",
+    "preserve": [
+      "server",
+      "client",
+      "--host",
+      "--port",
+      "--payload"
+    ]
   }
 }
