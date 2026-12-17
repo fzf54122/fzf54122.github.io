@@ -46,6 +46,13 @@ home = home.replace('class="landing-stage landing-intro"', 'class="landing-stage
   .replace('</head>', `<style>
 .landing-star { color: #7ce8d1; }
 .landing-star-icon { filter: drop-shadow(0 1px 3px #09090b) drop-shadow(0 0 2px #09090b); }
+.landing-stage .st-poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, #09090b, #09090b8c 64px, transparent 128px);
+}
 .landing-star:focus-visible { color: #fff; background: rgb(9 9 11 / 85%); z-index: 2; }
 .landing-star:hover { color: #fff; z-index: 2; }
 .landing-star-label {
